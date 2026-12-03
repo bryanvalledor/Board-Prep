@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="M10 Quiz">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#16191c">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<title>M10 Board Quiz</title>
+<style>
+/* VOICE: calm, drilled, like a licence exam
+   IDEA: an exam paper question sheet with tick boxes
+   PICTURE: the question and four large answer rows, top of the screen
+   COLOUR and TYPE: steel panel, black ink, white sheet, alarm red accent, green tick; Inter Tight + Inter
+   LAYOUT: one column, topic chips, score strip, question, options, next */
+:root{color-scheme:light dark;--bg:light-dark(#d5dbe0,#16191c);--panel:light-dark(#c4ccd3,#1f2327);--card:light-dark(#fff,#23282d);--ink:light-dark(#0b0d0f,#eef1f3);--mute:light-dark(#4a535b,#9aa4ad);--line:light-dark(#aab4bd,#353b41);--red:#e8251a;--redbg:light-dark(#fde4e2,#3a1614);--ok:light-dark(#127a3c,#4fd17f);--okbg:light-dark(#dcf3e5,#12301e);--btn:light-dark(#0b0d0f,#eef1f3);--btnInk:light-dark(#fff,#0b0d0f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+.wrap{max-width:720px;margin:0 auto;padding:max(16px,env(safe-area-inset-top)) 16px max(24px,env(safe-area-inset-bottom))}
+header{display:flex;align-items:end;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1{font:700 clamp(26px,6vw,36px)/1.05 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;margin:4px 0 2px;text-wrap:balance}
+.sub{color:var(--mute);font-size:14px;margin:0}
+.tabs{display:flex;gap:4px;background:var(--panel);padding:4px;border-radius:12px}
+.tabs button{border:0;background:none;color:var(--ink);font:600 14px -apple-system,BlinkMacSystemFont,system-ui,sans-serif;padding:0 14px;min-height:40px;border-radius:9px;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--card);box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:14px 0 10px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid var(--line);background:transparent;color:var(--ink);font:500 14px -apple-system,BlinkMacSystemFont,system-ui,sans-serif;padding:0 14px;min-height:40px;border-radius:20px;cursor:pointer;white-space:nowrap}
+.chip[aria-pressed=true]{background:var(--btn);color:var(--btnInk);border-color:var(--btn)}
+.chip small{opacity:.65;margin-left:4px}
+.meta{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--mute);margin:4px 2px 8px;gap:8px}
+.meta b{color:var(--ink)}
+.bar{height:6px;background:var(--panel);border-radius:3px;overflow:hidden;margin:0 2px 14px}
+.bar i{display:block;height:100%;background:var(--red);width:0;transition:width .3s}
+.sheet{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 18px 18px;box-shadow:0 12px 30px -14px rgba(0,0,0,.35)}
+.tag{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);border-bottom:1px dashed var(--line);padding-bottom:10px;margin-bottom:14px;gap:8px}
+.tag b{color:var(--red);font-weight:600}
+.q{font:600 clamp(20px,5vw,26px)/1.28 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;margin:0 0 16px;text-wrap:pretty}
+.opts{display:grid;gap:10px}
+.opt{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;align-items:center;text-align:left;width:100%;min-height:54px;padding:10px 12px;border:2px solid var(--line);border-radius:14px;background:transparent;color:var(--ink);font:500 16px/1.35 -apple-system,BlinkMacSystemFont,system-ui,sans-serif;cursor:pointer;white-space:pre-line}
+.opt .L{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;border:2px solid var(--line);font-weight:600;font-size:14px}
+.opt:disabled{cursor:default;color:var(--ink)}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}.opt.ok .L{background:var(--ok);border-color:var(--ok);color:var(--card)}
+.opt.bad{border-color:var(--red);background:var(--redbg)}.opt.bad .L{background:var(--red);border-color:var(--red);color:#fff}
+.opt.dim{opacity:.55}
+.fb{margin-top:14px;padding:12px 14px;border-radius:12px;font-size:15px;background:var(--panel)}
+.fb b.y{color:var(--ok)}.fb b.n{color:var(--red)}
+.fb p{margin:6px 0 0;white-space:pre-line}
+.ctl{display:flex;gap:10px;margin-top:14px}
+.btn{flex:1;min-height:54px;border-radius:14px;font:600 16px -apple-system,BlinkMacSystemFont,system-ui,sans-serif;cursor:pointer;border:2px solid var(--btn);background:var(--btn);color:var(--btnInk)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.row2{display:flex;justify-content:space-between;gap:8px;margin-top:10px;flex-wrap:wrap;align-items:center}
+.lnk{background:none;border:0;color:var(--mute);font:500 14px -apple-system,BlinkMacSystemFont,system-ui,sans-serif;min-height:44px;padding:0 6px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+button:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.big{font:700 clamp(48px,14vw,72px)/1 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;margin:6px 0}
+.done{text-align:center}
+.done .sub{margin-bottom:14px}
+.miss{text-align:left;margin-top:18px;display:grid;gap:8px}
+.miss div{border-top:1px dashed var(--line);padding-top:8px;font-size:15px}
+.miss b{display:block}
+.search{width:100%;font:16px -apple-system,BlinkMacSystemFont,system-ui,sans-serif;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);margin-bottom:12px}
+.list{display:grid;gap:10px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.item h3{font:600 17px/1.3 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;margin:0 0 6px}
+.item p{white-space:pre-line;margin:0;font-size:15px}
+.item .d{font-size:12px;color:var(--mute);margin-bottom:4px;display:flex;justify-content:space-between}
+.item .d b{color:var(--red);font-weight:600}
+.empty{text-align:center;padding:40px 16px;color:var(--mute)}
+.fix{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:10px}
+.fix h3{margin:0 0 6px;font:600 17px/1.3 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif}
+.fix p{margin:4px 0;font-size:15px}
+.fix .w{color:var(--red);font-weight:600}
+.howto{font-size:14px;color:var(--mute);margin-top:22px}
+.howto ol{padding-left:20px;margin:6px 0}
+@media (prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div><h1>Module 10 Quiz</h1><p class="sub">Aviation legislation, multiple choice</p></div>
+  <div class="tabs" role="group" aria-label="View">
+    <button id="tQuiz" aria-pressed="true">Quiz</button>
+    <button id="tList" aria-pressed="false">Answers</button>
+    <button id="tFix" aria-pressed="false">Check these</button>
+  </div>
+</header>
+<nav class="chips" id="chips" aria-label="Topics"></nav>
+<main id="main"></main>
+</div>
+<script>
+{
+// [topic, question, correct answer, "wrong1|wrong2|wrong3", optional note]
+const Q=[
+['icao','ICAO was established by the states (Chicago Convention) on:','7 December 1944','4 April 1947|7 December 1947|4 April 1944'],
+['icao','ICAO came into being on:','4 April 1947','7 December 1944|4 April 1944|1 January 1950'],
+['icao','How many Member States does ICAO work with?','193','191|195|36'],
+['icao','The Sovereign Body of ICAO is the:','Assembly','Council|Secretariat|Air Navigation Commission','Made up of all Member States.'],
+['icao','The Governing Body of ICAO is the:','Council','Assembly|Secretariat|Air Navigation Commission','Gives continuing direction to the work of ICAO.'],
+['icao','The ICAO Council is composed of how many States?','36','33|40|193'],
+['icao','The ICAO Secretariat is headed by the:','Secretary General','President of the Council|President of the Assembly|Director General of Civil Aviation'],
+['icao','The core aspect of ICAO\'s work is:','SARPs and PANS','ADs and SBs|AMC and GM|MMEL and MEL','Standards and Recommended Practices, and Procedures for Air Navigation Services.'],
+['law','Law No. 16 of 2001:','Enabled the establishment of the CAA in Qatar','Governs all civil aviation activities in Qatar|Covers aircraft registration|Covers air operations'],
+['law','Law No. 15 of 2002:','Governs all civil aviation activities in Qatar','Enabled the establishment of the CAA|Covers Part 66 licensing|Covers air operator certificates'],
+['law','The current applicable legislation for the CAA (replacing Law 16 of 2001) is:','Amiri Decision No. 66 of 2018','Amiri Decision No. 21 of 2008|Law No. 3 of 2011|QCAR 064 of 2020'],
+['law','Law No. 15 of 2002 was amended by:','Law No. 21 of 2008 and Law No. 3 of 2011','Law No. 16 of 2001 and Law No. 3 of 2011|Amiri Decision No. 66 of 2018 only|QCAR 064 of 2020'],
+['law','Part 47 (Aircraft Registration) is QCAR:','1001/2006','1002/2006|1003/2006|002 of 2016'],
+['law','Part 21 (Design/Production Organisation Approval) is QCAR:','1002/2006','1001/2006|1003/2006|002 of 2016','Your MCQ reviewer wrote "QCAR 002 of 2006". The correct number is 1002/2006.'],
+['law','Part M, 145, 66, 147 and T are in QCAR:','1003/2006','1001/2006|1002/2006|002 of 2016'],
+['law','Air Operations (Part ORO, CAT, etc.) is QCAR:','002 of 2016','1003/2006|1002/2006|064 of 2020'],
+['law','QCAR 1003/2006 was amended by:','QCAR 064 of 2020','QCAR 065 of 2020|QCAR 059 of 2020|QCAR 050 of 2019'],
+['law','QCAR 064 of 2020 became applicable on:','26 August 2020','1 January 2020|26 August 2021|1 July 2020'],
+['law','QCAR 1001/2006 (Part 47) was amended by:','QCAR 059 of 2020','QCAR 064 of 2020|QCAR 065 of 2020|QCAR 050 of 2019'],
+['law','QCAR 1002/2006 (Part 21) was amended by:','QCAR 050 of 2019','QCAR 059 of 2020|QCAR 064 of 2020|QCAR 065 of 2020'],
+['law','QCAR 002 of 2016 (Air Ops) was amended by:','QCAR 065 of 2020','QCAR 064 of 2020|QCAR 059 of 2020|QCAR 050 of 2019'],
+['law','Part T covers:','Continuing airworthiness of aircraft registered in a foreign country','Light aircraft not used by licensed air carriers|Combined airworthiness management and maintenance|Maintenance training organisations'],
+['law','Part ML covers:','Continuing airworthiness of light aircraft not used by licensed air carriers','Aircraft registered in a foreign country|Complex motor-powered aircraft only|Maintenance training organisations'],
+['law','Part CAO means:','Combined Airworthiness Organisation (management and/or maintenance)','Continuing Airworthiness Organisation|Commercial Air Operations|Certifying Authority Office'],
+['defs','An Air Carrier is:','A commercial aircraft operator','Any registered aircraft owner|An approved maintenance organisation|A ground handling agent'],
+['defs','A Commercial Licence is:','A QCAA authorisation permitting an air carrier to carry passengers, mail and/or cargo by air','A licence allowing an engineer to issue a CRS|A permit to operate an aerodrome|A radio station licence for the aircraft'],
+['defs','A complex motor-powered AEROPLANE has an MTOM exceeding:','5,700 kg','3,175 kg|2,000 kg|5,000 kg','Any ONE criterion is enough: >5,700 kg, >19 seats, min 2 pilots, turbojet or more than one turboprop.'],
+['defs','A complex motor-powered AEROPLANE has a passenger seating configuration of more than:','19','9|20|30'],
+['defs','A complex motor-powered HELICOPTER has an MTOM exceeding:','3,175 kg','5,700 kg|2,730 kg|3,000 kg'],
+['defs','A complex motor-powered HELICOPTER has a passenger seating configuration of more than:','9','19|6|12'],
+['defs','Which aircraft is ALWAYS a complex motor-powered aircraft?','A tilt rotor aircraft','A single piston engine helicopter|A powered sailplane|A single turboprop aeroplane'],
+['defs','A 4,000 kg aeroplane with one turbojet engine and 6 seats is:','Complex, because it has a turbojet engine','Not complex, because it is under 5,700 kg|Complex only if flown by 2 pilots|Not complex, because it has fewer than 19 seats','Any single criterion makes the aircraft complex.'],
+['defs','A 5,000 kg aeroplane, one turboprop, 9 seats, single pilot is:','Not complex','Complex, because it has a turboprop|Complex, because it is over 5,000 kg|Complex only if used commercially','It meets none of the criteria (needs MORE than one turboprop).'],
+['defs','Line Maintenance means:','Any maintenance carried out before flight to ensure the aircraft is fit for the intended flight','Any task falling outside base maintenance|Maintenance carried out only at the main base|Scheduled heavy checks'],
+['defs','Base Maintenance means:','Any task falling outside the criteria for Line Maintenance','Maintenance done before flight|Only C-checks and D-checks|Maintenance done at an outstation'],
+['defs','A Commercial Air Transport (CAT) operation is:','An operation transporting passengers, cargo or mail for remuneration or other valuable consideration','Any flight carrying passengers|Only scheduled airline flights|A specialised operation like aerial survey'],
+['defs','QCAA Airworthiness Notices (AWN) are:','A means of circulating essential administrative, airworthiness and technical information that must be observed by all concerned','Optional guidance material|Manufacturer service letters|NOTAMs about airspace'],
+['p66','Which licence categories are divided into subcategories?','A, B1 and L','A, B1 and B2|B1, B2 and C|A, B2 and L','Your MCQ reviewer says L has no subcategory. It does: L1C, L1, L2C, L2, L3H, L3G, L4H, L4G, L5.'],
+['p66','Which category has NO subcategory?','B2','A|B1|L'],
+['p66','The B2 licence is applicable to:','All aircraft','All aircraft other than Group 1|Group 1 aircraft only|Piston aeroplanes 2,000 kg and below'],
+['p66','The B2L licence is applicable to:','All aircraft other than those in Group 1','All aircraft|Group 1 aircraft only|Sailplanes and balloons only'],
+['p66','A B2L licence shall contain, as a minimum:','One system rating','Two system ratings|One type rating|One subcategory'],
+['p66','The B3 licence is applicable to:','Piston-engine non-pressurised aeroplanes of 2,000 kg MTOM and below','Piston aeroplanes of 5,700 kg and below|Turbine helicopters of 3,175 kg and below|Piston pressurised aeroplanes of 2,000 kg and below'],
+['p66','Which statement is correct?','The B3 licence does not include any A subcategory','The B3 licence includes subcategory A2|The B3 licence is applicable to pressurised aeroplanes|The B3 licence includes system ratings'],
+['p66','The B1.2 and B3 licences do not include any:','L subcategory','A subcategory|Type rating|Group 3 rating'],
+['p66','Group 1 includes aeroplanes with a maximum certified operating altitude exceeding:','FL290','FL250|FL350|FL410'],
+['p66','Which aircraft belongs to Group 1?','Aircraft equipped with fly-by-wire systems','Single turbo-propeller engine aeroplanes|Single piston engine helicopters|Sailplanes'],
+['p66','Group 1 also includes:','Multiple engine helicopters','Single turbine engine helicopters|Single piston engine helicopters|Balloons'],
+['p66','Group 3 is:','Piston engine aeroplanes other than those in Group 1','Single turboprop aeroplanes|Sailplanes, balloons and airships|Single piston engine helicopters'],
+['p66','Group 4 is:','Sailplanes, powered sailplanes, balloons and airships (other than Group 1)','Piston engine aeroplanes|Single turbine helicopters|Multiple engine helicopters'],
+['p66','An application for an AML (or change) is made on:','QCAA Form 19','QCAA Form 26|QCAA Form 2|QCAA Form 3'],
+['p66','The Aircraft Maintenance Licence itself is:','QCAA Form 26','QCAA Form 19|QCAA Form 3|QCAA Form 45'],
+['p66','The minimum age for an AML applicant is:','18 years','21 years|16 years|20 years'],
+['p66','Under Part 145, the minimum age for certifying staff and B1/B2 support staff is:','21 years','18 years|23 years|25 years'],
+['p66','Basic experience for Cat A, B1.2, B1.4 and B3 is:','3 - 2 - 1 years','5 - 3 - 2 years|2 - 1 years|3 - 5 years','3 yrs no relevant training, 2 yrs with technical trade training, 1 yr with Part 147 basic course.'],
+['p66','Basic experience for Cat B2, B1.1 and B1.3 is:','5 - 3 - 2 years','3 - 2 - 1 years|5 - 3 - 1 years|4 - 3 - 2 years','5 yrs no relevant training, 3 yrs with technical trade training, 2 yrs with Part 147 basic course.'],
+['p66','Basic experience for Cat B2L is:','3 - 2 - 1 years','5 - 3 - 2 years|2 - 1 years|3 years'],
+['p66','Basic experience for Cat L is:','2 - 1 years','3 - 2 - 1 years|1 year|5 - 3 - 2 years'],
+['p66','Basic experience for Cat C on Complex Motor-Powered Aircraft is:','3 - 5 years','3 years|5 - 3 - 2 years|2 - 1 years','3 yrs as B1.1, B1.3 or B2 (or support staff) on CMPA, or 5 yrs as B1.2 or B1.4.'],
+['p66','Basic experience for Cat C on other than Complex Motor-Powered Aircraft is:','3 years','5 years|3 - 5 years|2 years','3 yrs exercising B1 or B3 privileges.'],
+['p66','A B1.1 applicant who completed a Part 147 basic course needs how much practical experience?','2 years','1 year|3 years|5 years'],
+['p66','A B2 applicant with no previous relevant technical training needs:','5 years','3 years|2 years|4 years'],
+['p66','Cat C through the academic route requires:','3 years in civil aircraft maintenance plus 6 months observing base maintenance','2 years plus 6 months observing base maintenance|3 years plus 12 months observing line maintenance|5 years only'],
+['p66','An AML becomes invalid:','5 years after its last issue or change','2 years after issue|3 years after issue|10 years after issue','Any certification privilege based on it also becomes invalid.'],
+['p66','When requested by an authorised person, you must produce your licence within:','24 hours','48 hours|72 hours|7 days'],
+['p66','Basic knowledge Level 1 is:','A familiarisation with the principal elements of the subject','A general knowledge with ability to apply it|A detailed knowledge with capacity to combine elements|A brief overview of airframe and systems'],
+['p66','Basic knowledge Level 3 is:','A detailed knowledge, with capacity to combine and apply separate elements logically and comprehensively','A familiarisation with the principal elements|A general knowledge of theory and practice|A basic systems overview'],
+['p66','Aircraft type training Level 1 is:','A brief overview of airframe, systems and powerplant','Basic systems overview with minor troubleshooting|Detailed description to maintenance manual level|Familiarisation with principal elements'],
+['p66','Aircraft type training Level 2 is:','Basic systems overview of controls, indicators, principal components, servicing and minor troubleshooting','A brief overview of airframe, systems and powerplant|Detailed description, BITE and troubleshooting to MM level|A general knowledge of theory only'],
+['p66','Aircraft type training Level 3 is:','Detailed description, operation, removal/installation, BITE and troubleshooting to maintenance manual level','A brief overview of airframe and systems|Basic systems overview and minor troubleshooting|Familiarisation with principal elements'],
+['p145','QCAA Form 2 is used for:','Application for issue or change of an organisation approval (Part M, 145, CAMO, CAO)','The Maintenance Organisation Approval certificate|AML application|Airworthiness Review Certificate'],
+['p145','The Maintenance Organisation Approval certificate is:','QCAA Form 3','QCAA Form 2|QCAA Form 19|QCAA Form 15a'],
+['p145','Can a Part 145 organisation be approved for line maintenance on a type but not base?','Yes','No, both are always required|Only for component ratings|Only with a QCAA exemption'],
+['p145','Which has more detailed and extensive requirements?','Part 145','Part M Subpart F|Both are the same|Part 147'],
+['p145','Class rating Category A allows maintenance on:','The aircraft and any component (incl. engines/APU), only while fitted to the aircraft','Uninstalled engines and APUs|Uninstalled components excluding engines and APUs|Specialised services such as NDT'],
+['p145','Class rating Category B allows maintenance on:','Uninstalled engines and/or APUs and their components','The aircraft and fitted components|Uninstalled components excluding engines and APUs|Specialised services such as NDT'],
+['p145','Class rating Category C allows maintenance on:','Uninstalled components (excluding engines and APUs)','Uninstalled engines and APUs|The aircraft and fitted components|Specialised services such as NDT'],
+['p145','Class rating Category D is:','A self-contained rating not necessarily related to a specific aircraft, engine or component','Maintenance on uninstalled engines|Base maintenance on aircraft|Line maintenance on aircraft'],
+['p145','The D1 (NDT) rating is only necessary when the organisation:','Carries out NDT as a particular task for another organisation','Carries out any NDT in-house|Holds a base maintenance rating|Holds a Category A rating'],
+['p145','Class rating Category A is sub-divided into:','Base and line maintenance','Turbine and piston|Aeroplanes and helicopters|Major and minor'],
+['p145','During line maintenance, wind, rain or light deteriorate to an unacceptable level. You must:','Suspend the task until satisfactory conditions are re-established','Continue with extra care|Get the Accountable Manager\'s approval to continue|Finish the task and record the conditions'],
+['p145','The Accountable Manager is normally:','The CEO, with overall (including financial) responsibility','The Quality Manager|The Base Maintenance Manager|The Safety Manager'],
+['p145','Compliance monitoring shall include a feedback system to the:','Accountable Manager','Authority|Quality staff only|CAMO'],
+['p145','The maintenance man-hour plan should be reviewed at least every:','3 months','6 months|12 months|24 months'],
+['p145','Newly employed staff working under direct supervision may receive training within:','6 months after joining','3 months after joining|12 months after joining|24 months after joining'],
+['p145','Human Factors training may be conducted by:','A competent trainer: the organisation itself, independent trainers, or a training organisation acceptable to the Authority','Only a Part 147 organisation|Only a QCAA inspector|Only the aircraft manufacturer'],
+['p145','Safety training should be delivered by:','The safety manager or a competent trainer','The Accountable Manager only|A QCAA inspector|The quality auditor only'],
+['p145','Colour contrast dye penetrant tests may be carried out by Part 66 category:','B1, B3 or L','B2 or B2L|A only|C only'],
+['p145','NDT personnel are qualified to Level 1, 2 or 3 as defined by:','EN 4179','EN 9100|ISO 9001|ATA Spec 100'],
+['p145','A one-off certification authorisation is issued by:','The organisation contracted to provide maintenance support','The QCAA|The operator\'s CAMO|The aircraft manufacturer'],
+['p145','A one-off authorisation to a non-employee requires at least:','5 years maintenance experience and a valid ICAO AML rated for the type','3 years experience and any licence|2 years experience and a type course|10 years experience'],
+['p145','A one-off authorisation must be reported to the Authority within:','7 days','72 hours|24 hours|30 days'],
+['p145','A one-off authorisation should NOT be issued when:','The certification could exceed the person\'s knowledge and experience','The aircraft is at an outstation|The aircraft is AOG|It is outside normal working hours'],
+['p145','Continuation training should be reviewed at least once every:','24 months','12 months|36 months|6 months'],
+['p145','Certifying staff records are kept for at least:','3 years after the staff leaves or the authorisation is withdrawn','2 years after leaving|5 years after leaving|1 year after leaving'],
+['p145','Which is NOT a reason to consider a component unserviceable?','It was removed for access during a check','Its service life limit has expired|It does not comply with an applicable AD|It was involved in an accident likely to affect it'],
+['p145','An unsalvageable component may be transferred WITHOUT mutilation:','To an organisation for training or research','To another operator for use|Back to stores as serviceable|To any buyer after QCAA approval'],
+['p145','An independent inspection is carried out by at least:','2 persons','1 person|3 persons|4 persons'],
+['p145','The second person in an independent inspection:','Does not need certification privileges, but must be suitably qualified','Must hold B1 certification privileges|Must hold the same authorisation as the first|Must be a quality auditor'],
+['p145','Who decides whether a defect seriously hazards flight safety and what can be deferred?','Authorised certifying staff, using approved maintenance data','The pilot-in-command|The operator\'s MCC|The QCAA'],
+['p145','An airworthiness directive overdue for compliance is:','A hazard to flight safety','Acceptable for 30 flight hours|A Level 2 finding only|Acceptable with operator agreement'],
+['p145','Aircraft grounded away from base, part has no proper release certificate. It may be fitted temporarily for a maximum of:','30 flight hours or until first return to main base, whichever is sooner','50 flight hours|10 flight hours|30 calendar days'],
+['p145','Part 145 detailed maintenance records are retained for:','3 years from release of the aircraft or component','2 years|36 months after the last tech log entry|5 years'],
+['p145','An external occurrence report must be submitted within:','72 hours','24 hours|7 days|48 hours'],
+['p145','External occurrence reports go to:','The Authority, the State of Registry and the design organisation','The Authority only|The operator only|The manufacturer only'],
+['p145','Management system key processes may be documented in:','A separate Safety Management Manual (SMM) or the MOE','The CAME|The MEL|QCAA Form 3'],
+['p145','An essential element of the management system is:','Compliance monitoring through independent audits','The man-hour plan|Tool control|Continuation training'],
+['p145','The purpose of the MOE is:','To set forth the procedures, means and methods of the organisation','To list approved certifying staff only|To define the aircraft maintenance programme|To record aircraft defects'],
+['p145','A Part 145 approval is issued for:','Unlimited duration','1 year|2 years|5 years'],
+['p145','On surrender or revocation, the approval certificate is:','Returned to the Authority without delay','Returned within 30 days|Kept by the Accountable Manager|Destroyed by the organisation'],
+['ops','An Air Operator Certificate (AOC) is valid for:','Unlimited duration','1 year|2 years|3 years'],
+['ops','Who must ensure crew are not exposed to harmful cosmic radiation?','The operator','The crew members|The manufacturer|The QCAA'],
+['ops','Procedures for removing Dangerous Goods contamination are established by:','The operator','The ground handler|The manufacturer|The QCAA'],
+['ops','Markings and placards are provided to give information essential in:','The prevention of passenger injuries','Aircraft branding|Crew training|Maintenance planning'],
+['p21','Certification Specifications (CS) are primarily for:','Designers, manufacturers and NAA certification personnel','Pilots|Cabin crew|Part 145 certifying staff'],
+['p21','A Type Certificate defines:','The design of an aircraft, engine, APU or propeller type','The approval of a maintenance organisation|The registration of an aircraft|A major repair'],
+['p21','A Supplemental Type Certificate is issued for:','Major changes not extensive enough to need a new TC','Minor changes|A new aircraft type|Any repair'],
+['p21','A Certificate of Airworthiness is issued for:','Unlimited duration','1 year|3 years|5 years'],
+['p21','A Permit to Fly is issued to an aircraft that:','Does not meet (or not shown to meet) certification specs, but is capable of safe flight under defined conditions','Has a valid C of A|Has overdue maintenance|Is registered in a foreign country'],
+['p21','A Permit to Fly is valid for a maximum of:','12 months','6 months|24 months|Unlimited'],
+['p21','QCAA Form 20a (Permit to Fly) is issued by:','The Authority','An approved CAMO|A Part 145 organisation|The manufacturer'],
+['p21','QCAA Form 20b (Permit to Fly) is issued by:','An appropriately approved CAMO','The Authority|A Part 145 organisation|The manufacturer'],
+['p21','A CAMO-issued Permit to Fly copy goes to the Authority not later than:','3 days','24 hours|7 days|30 days'],
+['p21','When aircraft ownership changes, the Permit to Fly:','Transfers with the aircraft if it stays on the same register','Becomes invalid|Must be reissued|Is returned to the Authority'],
+['p21','Noise Certificate requirements are in:','Part 21 Subpart I','Part 21 Subpart H|Part 21 Subpart P|Part M Subpart G'],
+['p21','The Noise Certificate is:','QCAA Form 45','QCAA Form 26|QCAA Form 15a|QCAA Form 20a'],
+['p21','A Noise Certificate shall have been issued no more than how long before presentation of the aircraft?','60 days','30 days|90 days|7 days'],
+['p21','A Noise Certificate is issued for:','Unlimited duration','1 year|3 years|12 months'],
+['p21','Aeroplanes using INDIVIDUAL masses are re-weighed every:','4 years','9 years|2 years|5 years'],
+['p21','Aeroplanes using FLEET masses are re-weighed every:','9 years','4 years|5 years|10 years'],
+['p21','The mass of the fuel load is determined using:','The actual density','A standard density of 0.8|Volume only|An estimate'],
+['p21','The Radio Station Licence is issued by:','The Communications Regulatory Authority','The QCAA|The Ministry of Transport|The manufacturer'],
+['p21','A Certificate of Registration is valid for:','Unlimited duration, unless suspended or revoked','1 year|5 years|Until the next C of A renewal'],
+['p21','The C of R is lost on an outstation. The aircraft:','Shall not operate until replaced and the replacement is on board','May fly with a photocopy|May fly up to 30 days|May fly after notifying the QCAA within 72 hours'],
+['pm','Part M applies to:','All aircraft with a C of A, whatever their weight or category','Only complex motor-powered aircraft|Only aircraft above 5,700 kg|Only commercially operated aircraft'],
+['pm','The CAME belongs to:','Part M Subpart G (CAMO)','Part M Subpart F|Part 145|Part M Subpart I'],
+['pm','Part M Subpart F covers maintenance of:','Aircraft other than complex motor-powered aircraft, not used by licensed air carriers','Complex motor-powered aircraft|All commercial aircraft|Engines only'],
+['pm','In commercial air transport, who is responsible for the pre-flight inspection?','The operator','The Part 145 organisation|The CAMO|The certifying staff'],
+['pm','The pre-flight inspection is carried out by:','The pilot or another qualified person (not necessarily an AMO or Part 66 staff)','Only a B1 certifying engineer|Only a Part 145 organisation|Only the CAMO'],
+['pm','A reliability programme is required in the maintenance programme when:','It is based on MSG logic or condition monitoring (complex aircraft)','Always, for all aircraft|Never|Only for ETOPS aircraft'],
+['pm','The Aircraft Technical Log is retained for:','36 months after the date of the last entry','12 months|24 months|60 months'],
+['pm','A defect that seriously hazards flight safety must be rectified:','Before further flight','As soon as practicable|Within MEL limits|At the next scheduled check'],
+['pm','A defect that does NOT seriously hazard flight safety must be rectified:','As soon as practicable','Before further flight|Within 30 flight hours|At the next C-check'],
+['pm','A pilot-owner may issue a CRS for:','Only maintenance he/she personally performed','Any maintenance on his/her aircraft|Nothing at all|Line maintenance done by others'],
+['pm','The Airworthiness Review Certificate (ARC) is valid for:','1 year','2 years|3 years|Unlimited'],
+['pm','QCAA Form 15a (ARC) is issued by:','The Authority','A Part M Subpart G organisation|A Part 145 organisation|A Part M Subpart F organisation'],
+['pm','QCAA Form 15b (ARC) is issued by:','A Part M Subpart G organisation (CAMO)','The Authority|A Part 145 organisation|A Part 147 organisation'],
+['pm','QCAA Form 15c (ARC) applies to:','ELA1 aircraft not in commercial ops, issued by Part 145 or Part M Subpart F','All commercial aircraft, issued by the Authority|Complex aircraft, issued by a CAMO|Helicopters only'],
+['pm','A Level 1 finding is:','A significant non-compliance that lowers the safety standard and seriously hazards flight safety','A non-compliance that could possibly hazard flight safety|An observation for improvement|An administrative error'],
+['pm','A Level 2 finding is:','A non-compliance that could lower the safety standard and possibly hazard flight safety','A significant non-compliance that seriously hazards flight safety|An observation only|A finding needing grounding'],
+['pm','Quality system records are kept for at least:','2 years','3 years|1 year|5 years'],
+['pm','An essential element of the quality system is:','The independent audit','The man-hour plan|The MEL|The tech log'],
+['data','A maintenance programme is described as:','A "living document"','A fixed, one-time document|A manufacturer-only document|A QCAA-issued document'],
+['data','A Maintenance Schedule is:','A document giving the maintenance tasks and when they will be performed','The full maintenance programme with reliability monitoring|A list of deferred defects|The MEL preamble'],
+['data','Duplicate inspections are required after:','Initial assembly or ANY disturbance of a vital point or control system','Any panel removal|Only after a C-check|Only after an engine change'],
+['data','After the first certified part of a duplicate inspection, the vital point:','Must not be disturbed or re-adjusted','May be adjusted by the second inspector|May be adjusted with a new task card|Must be disconnected for the second check'],
+['data','The second part of a duplicate inspection should be done:','As nearly as possible immediately after the first','Within 24 hours|Before the next flight day|At the next check'],
+['data','The MEL compared to the MMEL is:','No less restrictive','Less restrictive|Always identical|Not related'],
+['data','The MEL is approved by the:','State of the Operator','State of Design|Manufacturer|ICAO'],
+['data','An inoperative MEL item may be removed from the aircraft:','Only if specifically permitted','Always|Never, under any condition|At the engineer\'s discretion'],
+['data','The Dispatch Deviation List (DDL) is:','Manufacturer-supplied documentation','The operator\'s MEL|A QCAA list|A list of defects in the tech log'],
+['data','An Airworthiness Directive is issued by:','The competent authority of the State of Design','The manufacturer|The operator|ICAO'],
+['data','Manufacturer modifications are normally issued as a:','Service Bulletin (SB)','Airworthiness Directive (AD)|Service Information Letter (SIL)|Technical Follow-Up (TFU)'],
+['data','Which document launches a Very Urgent Technical Action?','AOT (Alert Operators Transmission)','OIT|SIL|TFU'],
+['data','Which document gives information requiring immediate operator attention?','OIT (Operators Information Transmission)','AOT|SIL|TFU'],
+['data','Which document gives NON-urgent information?','SIL (Service Information Letter)','AOT|OIT|SB'],
+['data','Which document regularly informs all operators on technical issues and product improvement status?','TFU (Technical Follow-Up)','AOT|OIT|AD'],
+['data','The two types of Service Bulletin are:','Inspection SB and Modification SB','Alert SB and Info SB|Major SB and Minor SB|Line SB and Base SB'],
+['data','A minor modification:','Has no appreciable effect on mass, balance, structural strength, reliability and other airworthiness characteristics','Affects physical or functional features|Always needs an STC|Requires investigation to show compliance'],
+['data','A major modification:','Affects physical or functional features and/or needs investigation to show compliance','Has no appreciable effect on mass and balance|Is any change to cabin furnishings|Never needs approval'],
+['data','A repair is defined as:','Elimination of damage and/or restoration to an airworthy condition','Any change to the aircraft design|Replacement of a part with a newer one|An inspection after a defect'],
+['data','The most common manual format acceptable to the Authority is:','ATA Specification 100','ATA Specification 2000|EN 4179|ISO 9001'],
+['data','The IPC is provided by:','The TC holder (manufacturer)','The operator|The QCAA|The Part 145 organisation'],
+['data','The ETOPS threshold for TWIN-engine aeroplanes is beyond:','60 minutes from an adequate airport','180 minutes|120 minutes|90 minutes','At approved one-engine-inoperative cruise speed, standard conditions, still air.'],
+['data','The ETOPS threshold for PASSENGER aeroplanes with MORE than two engines is beyond:','180 minutes','60 minutes|120 minutes|240 minutes','Your MCQ reviewer applies 180 min to all passenger ops. It is for 3 and 4 engine aircraft only.'],
+['data','All Weather Operations maintenance requirements support QCAA approval of:','Cat II / Cat III landing minima and low visibility take-off','ETOPS|RVSM|PBN']
+];
+// Generated sets: [topic, question template, list of [key,value]]
+const GEN=[
+['icao','ICAO Annex %k covers:','Which ICAO Annex covers %v?','Annex %k',[['1','Personnel Licensing'],['6','Operation of Aircraft'],['7','Aircraft Nationality and Registration Marks'],['8','Airworthiness of Aircraft'],['10','Aeronautical Telecommunications'],['19','Safety Management']]],
+['law','QCAR 1003/2006 Annex %k is:','%v is which Annex of QCAR 1003/2006?','Annex %k',[['I','Part M (Continuing Airworthiness)'],['II','Part 145 (Maintenance Organisation)'],['III','Part 66 (Certifying Staff)'],['IV','Part 147 (Maintenance Training Organisation)'],['Va','Part T'],['Vb','Part ML'],['Vc','Part CAMO'],['Vd','Part CAO']]],
+['law','Air Ops (QCAR 002 of 2016) Part %k means:',null,null,[['ARO','Authority Requirements for Air Operations'],['ORO','Organisation Requirements for Air Operations'],['CAT','Commercial Air Transport Operations'],['SPA','Operations Requiring Specific Approvals'],['NCC','Non-Commercial Operations with Complex Motor-Powered Aircraft'],['NCO','Non-Commercial Operations other than Complex Motor-Powered Aircraft'],['SPO','Specialised Operations'],['REC','Recreational Air Operations'],['CC','Cabin Crew Operations']]],
+['law','In QCAR 002 of 2016, Annex %k is:',null,null,[['III','Part ORO'],['IV','Part CAT'],['V','Part SPA'],['VI','Part NCC'],['VII','Part NCO'],['II','Part ARO']]],
+['awn','QCAA AWN %k covers:','Which AWN covers %v?','AWN %k',[['9','One-Off Authorisation of Line Maintenance Personnel'],['11','All Weather Operations'],['17','Mandatory Modifications, Inspections and Time/Life Limitations'],['27','ETOPS'],['28','Recognised qualifications for NDT'],['32','Conditions to issue C of R, C of A, Noise Certificate and ARC'],['34','Permit to Fly'],['35','EDTO airworthiness and reliability requirements'],['36','Engineers medically unfit or under the influence of drink or drugs'],['37','Assessing and revalidating Part 147 instructors and examiners'],['38','Aircraft maintenance type practical training'],['39','On the Job Training (OJT) for first type'],['40','Theoretical / practical element of type training']]],
+['p66','Subcategory %k is:',null,null,[['A1 / B1.1','Aeroplanes Turbine'],['A2 / B1.2','Aeroplanes Piston'],['A3 / B1.3','Helicopters Turbine'],['A4 / B1.4','Helicopters Piston']]],
+['p66','Aircraft sub-group %k is:',null,null,[['2a','Single turbo-propeller engine aeroplanes'],['2b','Single turbine engine helicopters'],['2c','Single piston engine helicopters'],['3','Piston engine aeroplanes other than Group 1']]],
+['pm','Part M Subpart %k is:',null,null,[['F','Maintenance Organisation (MO)'],['G','Continuing Airworthiness Management Organisation (CAMO)'],['H','Certificate of Release to Service (CRS)'],['I','Airworthiness Review Certificate (ARC)']]],
+['data','MEL Category %k: rectification interval is:',null,null,[['A','No standard interval (per MMEL Remarks column)'],['B','3 consecutive calendar days'],['C','10 consecutive calendar days'],['D','120 consecutive calendar days']]],
+['data','ATA chapters %k are:','%v is which ATA chapter range?','Chapters %k',[['1-19','Aircraft General'],['20-49','Aircraft Systems'],['50-59','Structures'],['60-69','Propellers / Rotors'],['70-89','Power Plant']]],
+['data','AMM page block %k is:','Which AMM page block is %v?','%k',[['1-99','Description and Operation'],['100-199','Troubleshooting'],['200-299','Maintenance Practices'],['300-399','Servicing'],['400-499','Removal / Installation'],['500-599','Adjustment / Test'],['600-699','Inspection / Check'],['700-799','Cleaning / Painting'],['800-899','Repairs']]]
+];
+const DECKS=[['all','Mixed 30'],['missed','Missed'],['icao','ICAO'],['law','Laws & QCAR'],['defs','Definitions'],['awn','AWN'],['p66','Part 66'],['p145','Part 145'],['ops','Air Ops'],['p21','Part 21 & Certs'],['pm','Part M'],['data','Maint. Data & MEL']];
+const NAME=Object.fromEntries(DECKS);
+// Build full bank: each item {t,q,a,pool(wrongs) or gen ref, n}
+const BANK=Q.map(r=>({t:r[0],q:r[1],a:r[2],w:r[3].split('|'),n:r[4]||''}));
+for(const [t,fq,rq,rf,pairs] of GEN){
+  const vals=pairs.map(p=>p[1]),keys=pairs.map(p=>rf?rf.replace('%k',p[0]):p[0]);
+  pairs.forEach((p,i)=>{
+    BANK.push({t,q:fq.replace('%k',p[0]),a:p[1],w:vals.filter((v,j)=>j!==i),n:''});
+    if(rq)BANK.push({t,q:rq.replace('%v',p[1]),a:keys[i],w:keys.filter((v,j)=>j!==i),n:''});
+  });
+}
+BANK.forEach((b,i)=>b.id=b.t+':'+b.q);
+const FIX=[
+['Category L DOES have subcategories','MCQ Reviewer item 10 says "No Subcategory: B2, C, L".','Part 66 (66.A.3) divides Category L into L1C, L1, L2C, L2, L3H, L3G, L4H, L4G and L5. Your M10 Reviewer has it right: A, B1 and L have subcategories.'],
+['Part 21 is QCAR 1002/2006','MCQ Reviewer item 30 says "QCAR 002 of 2006 Part 21".','Part 21 is QCAR 1002/2006 (amended by QCAR 050 of 2019). QCAR 002 of 2016 is Air Operations.'],
+['Part NCC is Annex VI','MCQ Reviewer item 7 lists "Annex IV: Part NCC" (Annex IV appears twice).','Annex IV is Part CAT; Annex VI is Part NCC.'],
+['Complex aircraft: any ONE criterion','M10 Reviewer lists the aeroplane and helicopter criteria without "or".','Meeting any single criterion makes it complex. Tilt rotor aircraft are also complex (only in the MCQ file).'],
+['Pre-flight inspection is not only the pilot','M10 Reviewer says it "must be carried out by the pilot".','The pilot OR another qualified person may do it, and it need not be an AMO or Part 66 certifying staff.'],
+['ETOPS 180 minutes is for 3 and 4 engine aircraft','MCQ Reviewer says ETOPS covers all passenger operations beyond 180 minutes.','The 180 minute threshold is for passenger aeroplanes with more than two engines. For twins the threshold is 60 minutes. Sources: FAA 14 CFR 121.161, CAAP AC 08-005.'],
+['Placards page number','M10 says p.139, MCQ says p.129.','Minor. Check your book if the board asks for the page.']
+];
+let LS=null;try{localStorage.setItem('_t','1');localStorage.removeItem('_t');LS=localStorage}catch(e){}
+let missed=new Set();try{missed=new Set(JSON.parse((LS&&LS.getItem('m10missed'))||'[]'))}catch(e){}
+const save=()=>{try{LS&&LS.setItem('m10missed',JSON.stringify([...missed]))}catch(e){}};
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let deck='all',view='quiz',round=[],pos=0,score=0,answered=null,wrongs=[],query='';
+const inDeck=(b,d)=>d==='all'||(d==='missed'?missed.has(b.id):b.t===d);
+const count=d=>d==='all'?Math.min(30,BANK.length):BANK.filter(b=>inDeck(b,d)).length;
+function makeQ(b){const opts=shuffle([b.a,...shuffle([...new Set(b.w.filter(x=>x!==b.a))]).slice(0,3)]);return{b,opts}}
+function newRound(list){let items=list||BANK.filter(b=>inDeck(b,deck));items=shuffle(items);if(!list&&deck==='all')items=items.slice(0,30);round=items.map(makeQ);pos=0;score=0;answered=null;wrongs=[]}
+function chips(){$('#chips').innerHTML=DECKS.map(([k,n])=>`<button class="chip" data-d="${k}" aria-pressed="${k===deck}">${esc(n)}<small>${count(k)}</small></button>`).join('')}
+function renderQuiz(){
+  const n=round.length;
+  if(!n){$('#main').innerHTML=`<div class="empty"><p>${deck==='missed'?'No missed questions. Nice work.':'No questions here.'}</p></div>`;return}
+  if(pos>=n){
+    const pct=Math.round(score/n*100);
+    $('#main').innerHTML=`<div class="sheet done"><div class="tag"><span>${esc(NAME[deck])}</span><b>Result</b></div><div class="big">${pct}%</div><p class="sub">${score} of ${n} correct${pct>=75?'. Pass mark level.':'. Keep drilling.'}</p>
+    <div class="ctl">${wrongs.length?'<button class="btn" id="retry">Retry the '+wrongs.length+' I missed</button>':''}<button class="btn ghost" id="again">New round</button></div>
+    ${wrongs.length?'<div class="miss">'+wrongs.map(b=>`<div><b>${esc(b.q)}</b>${esc(b.a)}</div>`).join('')+'</div>':''}</div>`;return}
+  const {b,opts}=round[pos];
+  const L='ABCD';
+  const optHtml=opts.map((o,i)=>{let c='';if(answered!==null){if(o===b.a)c='ok';else if(i===answered)c='bad';else c='dim'}
+    return `<button class="opt ${c}" data-i="${i}" ${answered!==null?'disabled':''}><span class="L">${L[i]}</span><span>${esc(o)}</span></button>`}).join('');
+  let fb='';
+  if(answered!==null){const right=opts[answered]===b.a;fb=`<div class="fb" role="status">${right?'<b class="y">Correct.</b>':'<b class="n">Not quite.</b> Answer: '+esc(b.a)}${b.n?'<p>'+esc(b.n)+'</p>':''}</div>`}
+  $('#main').innerHTML=`<div class="meta"><span>Question <b>${pos+1}</b> of ${n}</span><span>Score <b>${score}</b> / ${pos+(answered!==null?1:0)}</span></div>
+  <div class="bar"><i style="width:${Math.round((pos+(answered!==null?1:0))/n*100)}%"></i></div>
+  <div class="sheet"><div class="tag"><span>${esc(NAME[b.t])}</span>${missed.has(b.id)?'<b>Missed before</b>':''}</div>
+  <div class="q">${esc(b.q)}</div><div class="opts">${optHtml}</div>${fb}</div>
+  <div class="ctl">${answered!==null?`<button class="btn" id="next">${pos+1<n?'Next question':'See result'}</button>`:`<button class="btn ghost" id="skip">Skip</button>`}</div>
+  <div class="row2"><span class="sub">${missed.size} in Missed pile</span><button class="lnk" id="restart">Restart round</button></div>`;
+}
+function renderList(){
+  const ql=query.trim().toLowerCase();
+  const ids=BANK.filter(b=>ql?(b.q+' '+b.a+' '+b.n).toLowerCase().includes(ql):(deck==='all'||inDeck(b,deck)));
+  $('#main').innerHTML=`<input class="search" id="q" type="search" placeholder="Search, e.g. 72 hours, Form 19" value="${esc(query)}" autocomplete="off">
+  <div class="list">${ids.map(b=>`<div class="item"><div class="d"><span>${esc(NAME[b.t])}</span>${missed.has(b.id)?'<b>Missed</b>':''}</div><h3>${esc(b.q)}</h3><p>${esc(b.a)}${b.n?'\n'+esc(b.n):''}</p></div>`).join('')||'<div class="empty">No match.</div>'}</div>`;
+}
+function renderFix(){
+  $('#main').innerHTML=`<p class="sub" style="margin:8px 0 14px">Where your two reviewers disagree or have a mistake. The quiz already uses the corrected answer.</p>`+FIX.map(f=>`<div class="fix"><h3>${esc(f[0])}</h3><p><span class="w">Notes say:</span> ${esc(f[1])}</p><p><b>Correct:</b> ${esc(f[2])}</p></div>`).join('')+
+  `<div class="howto"><b>Offline app</b><br>Works without internet once opened. Your Missed pile is saved on this phone only.</div>`;
+}
+function render(){
+  for(const [id,v] of [['tQuiz','quiz'],['tList','list'],['tFix','fix']])$('#'+id).setAttribute('aria-pressed',view===v);
+  $('#chips').style.display=view==='fix'?'none':'flex';
+  chips();
+  if(view==='quiz')renderQuiz();else if(view==='list')renderList();else renderFix();
+}
+function pick(i){if(answered!==null)return;const {b,opts}=round[pos];answered=i;
+  if(opts[i]===b.a){score++;missed.delete(b.id)}else{missed.add(b.id);wrongs.push(b)}save();chips();renderQuiz()}
+document.addEventListener('click',e=>{
+  const t=e.target.closest('button');if(!t)return;
+  if(t.dataset.d){deck=t.dataset.d;query='';if(view==='quiz')newRound();render();return}
+  if(t.dataset.i!=null){pick(+t.dataset.i);return}
+  switch(t.id){
+    case 'tQuiz':view='quiz';if(!round.length)newRound();render();break;
+    case 'tList':view='list';render();break;
+    case 'tFix':view='fix';render();break;
+    case 'next':pos++;answered=null;renderQuiz();window.scrollTo({top:0});break;
+    case 'skip':pos++;answered=null;renderQuiz();break;
+    case 'retry':newRound(wrongs.slice());renderQuiz();break;
+    case 'again':case 'restart':newRound();render();break;
+  }
+});
+document.addEventListener('input',e=>{if(e.target.id==='q'){query=e.target.value;const p=e.target.selectionStart;renderList();const q=$('#q');q.focus();try{q.setSelectionRange(p,p)}catch(_){}}});
+document.addEventListener('keydown',e=>{if(view!=='quiz'||e.target.tagName==='INPUT')return;
+  const k='abcd1234'.indexOf(e.key.toLowerCase());if(k>=0&&answered===null&&round[pos]){pick(k%4);return}
+  if((e.key==='Enter'||e.key==='ArrowRight')&&answered!==null){pos++;answered=null;renderQuiz()}});
+newRound();render();
+}
+if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})})}
+</script>
+</body>
+</html>
