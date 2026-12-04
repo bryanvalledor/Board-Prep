@@ -28,6 +28,7 @@ h1{font:700 clamp(26px,6vw,36px)/1.05 -apple-system,BlinkMacSystemFont,"Segoe UI
 .tabs{display:flex;gap:4px;background:var(--panel);padding:4px;border-radius:12px}
 .tabs button{border:0;background:none;color:var(--ink);font:600 14px -apple-system,BlinkMacSystemFont,system-ui,sans-serif;padding:0 14px;min-height:40px;border-radius:9px;cursor:pointer}
 .tabs button[aria-pressed=true]{background:var(--card);box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.stat{position:relative;margin-top:12px;padding:10px 12px;border-radius:12px;background:var(--panel);font-size:14px;color:var(--mute);overflow:hidden}.stat b{color:var(--ink);font-size:16px}.stat span{float:right;color:var(--red);font-weight:600}.stat i{position:absolute;left:0;bottom:0;height:4px;background:var(--ok)}
 .chips{display:flex;gap:8px;overflow-x:auto;padding:14px 0 10px;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
 .chip{flex:none;border:1px solid var(--line);background:transparent;color:var(--ink);font:500 14px -apple-system,BlinkMacSystemFont,system-ui,sans-serif;padding:0 14px;min-height:40px;border-radius:20px;cursor:pointer;white-space:nowrap}
@@ -83,13 +84,14 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-of
 <body>
 <div class="wrap">
 <header>
-  <div><h1>Module 10 Quiz</h1><p class="sub">Aviation legislation, multiple choice</p></div>
+  <div><h1>M10 Board Quiz</h1><p class="sub">Board practice. Pick the right answer.</p></div>
   <div class="tabs" role="group" aria-label="View">
     <button id="tQuiz" aria-pressed="true">Quiz</button>
     <button id="tList" aria-pressed="false">Answers</button>
     <button id="tFix" aria-pressed="false">Check these</button>
   </div>
 </header>
+<div class="stat" id="stat"></div>
 <nav class="chips" id="chips" aria-label="Topics"></nav>
 <main id="main"></main>
 </div>
@@ -272,7 +274,130 @@ const Q=[
 ['data','The IPC is provided by:','The TC holder (manufacturer)','The operator|The QCAA|The Part 145 organisation'],
 ['data','The ETOPS threshold for TWIN-engine aeroplanes is beyond:','60 minutes from an adequate airport','180 minutes|120 minutes|90 minutes','At approved one-engine-inoperative cruise speed, standard conditions, still air.'],
 ['data','The ETOPS threshold for PASSENGER aeroplanes with MORE than two engines is beyond:','180 minutes','60 minutes|120 minutes|240 minutes','Your MCQ reviewer applies 180 min to all passenger ops. It is for 3 and 4 engine aircraft only.'],
-['data','All Weather Operations maintenance requirements support QCAA approval of:','Cat II / Cat III landing minima and low visibility take-off','ETOPS|RVSM|PBN']
+['data','All Weather Operations maintenance requirements support QCAA approval of:','Cat II / Cat III landing minima and low visibility take-off','ETOPS|RVSM|PBN'],
+["law", "What was the old name of the QCAA before 2001?", "Department of Civil Aviation and Meteorology", "General Directorate of Air Transport|Qatar Aviation Board|Ministry of Civil Aviation", "Decree-Law 16 of 2001 turned it into the Civil Aviation Authority."],
+["law", "Which Qatar aviation law was a decree-law?", "Law No. 16 of 2001", "Law No. 15 of 2002|Law No. 15 of 2018|Amiri Decision No. 66 of 2018"],
+["law", "Which law most recently amended Law No. 15 of 2002?", "Law No. 15 of 2018", "Law No. 16 of 2001|Law No. 21 of 2008|Law No. 3 of 2011"],
+["law", "Who was appointed QCAA President in November 2026?", "Nasser Saeed Mohammed Al Suwaidi", "Mohamed bin Faleh Al Hajri|Abdulla Mohamed Al Mannai|Akbar Al Baker", "Amiri Decision No. 44 of 2026. Check the news again before the board."],
+["law", "Under which law are the QCARs issued?", "Qatar civil aviation law (Law No. 15 of 2002)", "ICAO Annex 8|EASA Basic Regulation|Law No. 16 of 2001 only"],
+["law", "What is the national aviation authority of Qatar?", "Qatar Civil Aviation Authority (QCAA)", "EASA|Qatar Airways Quality|Ministry of Interior"],
+["law", "Which aircraft can be registered in Qatar? (past paper)", "An aircraft owned by a foreign person living in Qatar", "An aircraft owned by any foreign company|An aircraft already registered in another country|Any aircraft that lands in Doha"],
+["law", "Which statement about QCAR Part 47 is true?", "It is the annex of QCAR 1001/2006", "It is the annex of QCAR 1003/2006|It covers airworthiness certificates|It covers air operations"],
+["law", "What does the Certificate of Registration show?", "The aircraft type, owner, nationality and registration mark", "Only the aircraft owner|Only the maintenance status|The noise level of the aircraft"],
+["law", "If the C of R becomes invalid, what does the holder do?", "Fill in the back of it and return it to the Authority", "Destroy it|Keep it on board until revalidated|Give it to the new owner"],
+["law", "The C of R is lost. Can the aircraft fly?", "No, not until a replacement is on board", "Yes, with a photocopy|Yes, for up to 30 days|Yes, after telling the QCAA"],
+["law", "Which body adopts ICAO Standards and Recommended Practices?", "The Council", "The Assembly|The Secretariat|The Air Navigation Commission"],
+["law", "SARPs adopted by the ICAO Council become:", "Annexes to the Chicago Convention", "Amendments to the Convention|ICAO operational directives|QCAA regulations directly"],
+["law", "How long is the ICAO Council term?", "3 years", "1 year|2 years|5 years"],
+["law", "ICAO is linked to the United Nations through:", "ECOSOC (Economic and Social Council)", "UNESCO|WHO|IATA"],
+["law", "The ICAO Assembly is made up of:", "Representatives of all member states", "36 states only|33 states only|States chosen by the Council"],
+["law", "Who grants approval for RVSM operations of a Qatar aircraft?", "The QCAA", "EASA|The manufacturer|ICAO"],
+["law", "Who approves Qatar Airways' Part 145 to work on Qatar aircraft?", "The QCAA", "ICAO|The manufacturer|IATA"],
+["p66", "Which licence includes the matching A subcategory?", "B1", "B2|B3|C"],
+["p66", "When may a Cat A licence holder use their certification privileges?", "After task training by the Part 145 organisation", "After Part 147 theory training only|After any modular training|As soon as the licence is issued"],
+["p66", "Part 66 basic knowledge or experience must be gained:", "Within 10 years before the licence application", "Within 5 years after basic training|Within 3 years after the first module|At any time"],
+["p66", "Type training must be started and completed within:", "3 years before applying for the endorsement", "1 year|5 years|10 years"],
+["p66", "Without a Part 147 course, experience needed for Cat A or Cat B (B1.1/B2) is:", "3 years or 5 years", "1 year or 2 years|2 years or 3 years|5 years or 7 years"],
+["p66", "Recent experience needed to keep using privileges:", "6 months in the last 2 years", "3 months in the last year|1 year in the last 5 years|12 months in the last 2 years"],
+["p66", "Which category does NOT need practical type training?", "Category C", "Category A|Category B1|Category B2"],
+["p66", "After base maintenance, Category C certifies the aircraft:", "In its entirety", "Only within mechanical trade|Only within avionics trade|Only the cabin"],
+["p66", "In base maintenance, who are the support staff?", "Category B1 and B2", "Category A|Category C|Category A and C"],
+["p66", "Cat C experience of 3 years is accepted if the person worked as:", "B1 or B2 certifying staff for that period", "Cat A certifying staff|A mechanic without licence|A planner"],
+["p66", "A B2 licence lets the holder issue a CRS for:", "Avionics/electrical work, and minor scheduled line maintenance", "Structure and powerplant work|Base maintenance of the whole aircraft|Only cabin work"],
+["p66", "What does \"simple test\" mean?", "A test with a clear go or no-go result, no interpretation needed", "A test with more than ten steps|A test needing special external equipment|A test only Cat C can do"],
+["p66", "If the Part 66 licence is invalid:", "You cannot issue any CRS", "You can still sign with a company authorisation|The licence is still valid for 6 months|Only cabin CRS is allowed"],
+["p66", "Who grants the CRS authorisation to a licence holder?", "The Part 145 organisation", "The Part 147 organisation|The QCAA|The aircraft manufacturer"],
+["p66", "Who must make sure a licence holder is competent before they certify?", "The Part 145 organisation", "The QCAA|The Part 147 school|The licence holder only"],
+["p66", "QCAR Part 66 covers:", "Certifying staff licences", "Maintenance training organisations|Maintenance organisations|Aircraft registration"],
+["p145", "Aircraft used for commercial air transport must be maintained by:", "A QCAR Part 145 organisation", "A Part M Subpart F organisation|Either Part 145 or Subpart F|The operator's planning department"],
+["p145", "Which document shows how the organisation complies with Part 145 and its scope of work?", "The MOE", "The TPM|The CAME|The MEL"],
+["p145", "A maintenance organisation approved to maintain components holds:", "Class rating C", "Class rating A|Class rating B|Class rating D"],
+["p145", "Must quality (compliance monitoring) staff be independent of production?", "Yes, at all times", "Only when doing audits|No, if there is a staff shortage|Only in base maintenance"],
+["p145", "Continuation training should cover:", "Changes in procedures and changes in the aircraft maintained", "Only a Level III refresher course|Only new technical developments|Only human factors"],
+["p145", "Staff working on CDCCL tasks must be trained in:", "Fuel tank safety", "Human factors only|Technical procedures only|NDT"],
+["p145", "How is a mistake in a maintenance record corrected?", "So the original entry can still be read", "It cannot be corrected, use a new page|With correction fluid|By tearing out the page"],
+["p145", "B1, B2, B3 certifying staff are not needed at every line station, if the procedure is in the:", "MOE", "CAME|Operations Manual|MEL"],
+["p145", "Who signs the application for a Part 145 approval?", "The Accountable Manager or his nominee", "The Quality Manager only|The General Manager only|Any certifying engineer"],
+["p145", "Which document releases a component to service?", "QCAA Form 1", "Aircraft technical log|Work card|Form 26"],
+["p145", "When is a component CRS issued?", "After any maintenance on the component while it is off the aircraft", "When it is removed properly|After an operational test on the aircraft|Only after overhaul"],
+["pm", "Which organisation can issue an ARC (QCAA Form 15b)?", "A CAMO (old Part M Subpart G)", "Part M Subpart F|Part 145|Part 147"],
+["pm", "If the CAMO is not approved to issue an ARC, who issues it?", "The QCAA", "The operator|The manufacturer|Part 145"],
+["pm", "How many times can an ARC be extended?", "Twice, for 1 year each time", "Once, for 1 year|Three times, for 6 months|It cannot be extended"],
+["pm", "The pre-flight inspection is required by:", "Part M", "Part 145|QCAR Ops 3|Part 66"],
+["pm", "Who is responsible for the continuing airworthiness of a leased aircraft?", "The aircraft operator", "The lessor|The CAMO alone|The manufacturer"],
+["pm", "A non-commercial, non-complex aircraft can be maintained by:", "A Part M Subpart F organisation", "Only Part 145|Part 21|Part 147"],
+["pm", "A Part M organisation finds a condition that seriously hazards flight safety. Who must it tell?", "The Authority and the type design holder", "Only the Authority|Only the type design holder|Only the operator"],
+["pm", "Which is NOT kept in the operator's technical log?", "The weight and balance schedule", "The deferred defects list|The CRS|Defect entries"],
+["p21", "How long is a Type Certificate valid?", "No time limit", "5 years|1 year|10 years"],
+["p21", "When does the Noise Certificate become invalid?", "When the Certificate of Registration becomes invalid", "When the C of A expires|When the Type Certificate changes|Every 5 years"],
+["data", "Which statement about MEL and MMEL is correct?", "The MEL can be more restrictive than the MMEL", "The MEL can be less restrictive|The MMEL is made from the MEL|They must be identical"],
+["data", "The alteration of an aircraft in line with an approved standard is called a:", "Modification", "Variation|Concession|Repair"],
+["data", "Restoring an item to serviceable condition with an approved standard is a:", "Repair", "Modification|Overhaul|Inspection"],
+["data", "Restoring an item by inspection and replacement to extend its life is an:", "Overhaul", "Repair|Modification|Variation"],
+["data", "Which manual identifies all parts down to component level?", "IPC", "AMM|SRM|TSM"],
+["proc", "A component removed in troubleshooting is put on hold for:", "4 days or 8 sectors, whichever is greater", "1 day or 2 sectors|7 days or 14 sectors|30 flight hours", "Older papers said 1 day or 2 sectors. Use the newer 4 days or 8 sectors."],
+["proc", "Who must approve a robbery before it is done?", "MOCC", "The certifying engineer alone|Stores only|The captain"],
+["proc", "First source to rob a part from (highest priority):", "Technical bonded stores", "Aircraft on standby|Aircraft in maintenance|Workshops", "Order: stores, workshops, aircraft in maintenance, aircraft on standby."],
+["proc", "Where are the two robbery labels fixed?", "On the donor area and on the control column", "On the part and the tech log|On both aircraft doors|In the stores and the workshop"],
+["proc", "Can a flight recorder be robbed?", "Only if its data is copied first at an approved facility", "Yes, at any time|Never|Only with captain approval"],
+["proc", "AOG part with another approved org's tag: the original document must arrive within:", "3 weeks", "3 days|7 days|30 days"],
+["proc", "A concession must be reported to the QCAA within:", "30 days", "3 days|7 days|72 hours"],
+["proc", "Who grants a concession?", "VP Quality Assurance", "Any certifying engineer|The captain|Stores manager"],
+["proc", "Certificate of Fitness for Flight (ferry) is valid for:", "7 days", "24 hours|3 days|30 days"],
+["proc", "Who issues the Certificate of Fitness for Flight?", "A B1 with the type authorisation", "Any mechanic|The captain|The QCAA"],
+["proc", "The used Ferry Flight form goes to the QCAA within:", "10 days", "24 hours|3 days|30 days"],
+["proc", "Second part of a duplicate inspection must be done within:", "24 hours of the first part", "7 days|1 flight cycle|72 hours", "If later, the first part must be repeated."],
+["proc", "Away from base, who can do the second part of a duplicate inspection for a minor adjustment?", "A pilot licensed on the type (temporary, ADD raised)", "Any mechanic|Stores staff|Nobody"],
+["proc", "What is a vital point?", "A point where a single wrong assembly could cause a catastrophe", "Any access panel|Any electrical connector|A point checked during walk-around"],
+["proc", "Which MEL categories can have a repair interval extension?", "B and C only, once", "A, B, C and D|Only D|Only A", "Newer procedure (TPM Issue 6). QCAA told within 3 days."],
+["proc", "The QCAA must be told about an MEL extension within:", "3 days", "24 hours|7 days|30 days"],
+["proc", "An ADD can become a BDD if its rectification time is more than:", "800 FH, 200 FC or 45 days", "100 FH, 50 FC or 10 days|30 FH or return to base|120 days"],
+["proc", "Tech log original top copy is kept for at least:", "3 years", "3 months|36 months after last entry|1 year"],
+["proc", "Tech log blue copy is kept at the line station for:", "3 months", "3 years|1 month|10 sectors"],
+["proc", "MDDs are kept in which pouch colour?", "Red", "Yellow|Blue|Green"],
+["proc", "ADDs are kept in which pouch colour?", "Yellow", "Red|Blue|White"],
+["proc", "Quality Notices are printed on:", "Pink paper and are mandatory", "Blue paper and are optional|Yellow paper and are optional|White paper and are advisory"],
+["proc", "Does a Technical Notice replace the AMM?", "No, unless it is overstamped and approved", "Yes, always|Yes, if signed by QA|Only for cabin tasks"],
+["proc", "Alert Service Bulletins are printed on:", "Blue paper", "Pink paper|Yellow paper|White paper"],
+["proc", "Incident report: Part 1 must be completed within:", "1 hour", "4 hours|24 hours|72 hours", "Part 2 within 4 hours."],
+["proc", "After a C of A test flight, Quality informs the QCAA within:", "30 days", "24 hours|10 days|72 hours", "Flight test form to Quality within 24 hours."],
+["proc", "ETOPS diversions or air turn backs are reported to the QCAA within:", "72 hours", "24 hours|96 hours|7 days"],
+["proc", "Safety critical maintenance tasks are separated by at least:", "One flight cycle", "One day|Two shifts|One A-check"],
+["proc", "How many tool tokens does each mechanic or engineer get?", "6", "4|8|10"],
+["proc", "Removed components in heavy maintenance have a holding card with:", "A solid colour frame", "A lined colour frame|No frame|A red frame", "Light maintenance uses a lined frame."],
+["proc", "Who updates the aircraft documents folder?", "Planning", "Certifying staff|Flight crew|Stores"],
+["proc", "Who checks the documents are on board before flight?", "Certifying staff", "Planning|The captain only|Stores"],
+["proc", "Documents folder Section 1 (mandatory) is checked:", "Before every departure", "Only from Doha|At the weekly check|At the A-check"],
+["proc", "Documents folder Section 3 (maintenance documents and placards) is checked:", "At the weekly check", "Before every departure|At the C-check|Monthly"],
+["proc", "How many \"DO NOT USE THIS SEAT\" placards are in the folder?", "2", "1|3|4"],
+["proc", "Which is a mandatory document on board?", "Noise Certificate", "Weight and balance report|Transit check sheet|Fuel carnet card"],
+["proc", "Cabin fluid spillage: the re-inspection ADD is due within:", "14 days", "3 days|30 days|120 days"],
+["proc", "New safety equipment has no expiry date. Its life starts from:", "The date of manufacture", "The date of installation|The date of the C-check|The delivery date of the aircraft"],
+["proc", "One-off authorisation holder may do which of these?", "Sign the first part of a duplicate inspection", "Sign both parts of a duplicate inspection|Issue a C of A|Approve an MEL extension"],
+["proc", "A once-off authorisation is used:", "At main base when normal certifying staff are unavailable (sickness, leave)", "At an outstation with no Qatar Airways line maintenance|For training only|For ferry flights"],
+["proc", "Qatar Airways QCAA Part 145 approval number (2016 paper):", "QCAA/AMO/03", "EASA.145.0115|OT/002|QCAA/CAMO/01"],
+["proc", "Qatar Airways EASA Part 145 approval number (2016 paper):", "EASA.145.0115", "QCAA/AMO/03|EASA.CAMO.0115|OT/002"],
+["proc", "Qatar Airways CAMO approval reference (2016 paper):", "OT/002", "QCAA/AMO/03|EASA.145.0115|QTR/DOC/002"],
+["proc", "The TPM document number is:", "QTR/DOC/002", "QTR/DOC/026|QTR/DOC/005|QTR/DOC/034"],
+["proc", "What are the two types of reports for in-flight vs ground technical events?", "ASR by the captain, TOR by maintenance", "TOR by the captain, ASR by maintenance|MOR by both|NRC by both"],
+["proc", "Older board papers said an MOR goes to the QCAA within 96 hours. What is the current answer?", "72 hours", "96 hours|24 hours|7 days"],
+["proc", "Who issues Airworthiness Directives? (old papers said FAA)", "The authority of the State of Design", "Always the FAA|The aircraft manufacturer|The operator"],
+["proc", "Part 145 approval duration today (old papers said 12 months):", "Unlimited", "12 months|24 months|5 years"],
+["proc", "TPM Part 2 is:", "Maintenance Procedures", "Management System Procedures|General and Administration|Supply Chain"],
+["proc", "In the newer TPM, Part 3 is:", "Management System Procedures", "Maintenance Procedures|Workshops Procedures|Engineering Procedures", "Old TPM called it Quality Assurance Procedures."],
+["proc", "Quality must review the MEL extensions at each:", "Certificate of Maintenance Review", "Daily check|C-check|Annual audit"],
+["cabin", "The B1 Limited-Cabin authorisation is in which TPM reference?", "TPM 3.2.3 Appendix 06", "TPM 2.3.5|TPM 2.4.17|TPM 3.2.14", "Verify in your current TPM."],
+["cabin", "How many task groups are in the B1 Limited-Cabin appendix?", "9", "7|10|12"],
+["cabin", "Cabin authorisation test limit:", "Inspection or a simple operational test, not the full aircraft system", "Any functional test|Full system test with troubleshooting|No tests at all"],
+["cabin", "General troubleshooting under the cabin authorisation is allowed in:", "The passenger compartment only", "The whole aircraft|The cockpit and cargo|Avionics bays"],
+["cabin", "Which cabin panels may you open, close or replace?", "Non-structural cabin panels only", "Any panel|Structural panels only|Floor panels only"],
+["cabin", "Which deferrals does the cabin appendix allow you to raise and clear?", "CDD, ADD, MDD and BDD (cabin items, simple test only)", "None|Only ADD|Only MEL items in the cockpit"],
+["cabin", "OJT for a first cabin authorisation (no previous authorisation):", "4 months", "2 weeks|1 month|6 months"],
+["cabin", "OJT if you already had a related authorisation:", "2 weeks", "4 months|1 week|3 months"],
+["cabin", "ATA chapters fully covered in the cabin training:", "ATA 11, 25 and 38", "ATA 21, 24 and 27|ATA 32, 33 and 52|ATA 49, 71 and 72"],
+["cabin", "Does the company cabin authorisation give you a type rating on your QCAA licence?", "No", "Yes|Only after 2 years|Only for B787"],
+["cabin", "Heavy maintenance release form for cabin acceptance:", "QTR/MNT/631", "QTR/MNT/632|QTR/MNT/745|QTR/MNT/584"],
+["cabin", "Who signs the final CRS after a heavy check?", "Category C certifying staff", "The cabin B1 Limited engineer|The shift supervisor|Planning"]
 ];
 // Generated sets: [topic, question template, list of [key,value]]
 const GEN=[
@@ -288,7 +413,7 @@ const GEN=[
 ['data','ATA chapters %k are:','%v is which ATA chapter range?','Chapters %k',[['1-19','Aircraft General'],['20-49','Aircraft Systems'],['50-59','Structures'],['60-69','Propellers / Rotors'],['70-89','Power Plant']]],
 ['data','AMM page block %k is:','Which AMM page block is %v?','%k',[['1-99','Description and Operation'],['100-199','Troubleshooting'],['200-299','Maintenance Practices'],['300-399','Servicing'],['400-499','Removal / Installation'],['500-599','Adjustment / Test'],['600-699','Inspection / Check'],['700-799','Cleaning / Painting'],['800-899','Repairs']]]
 ];
-const DECKS=[['all','Mixed 30'],['missed','Missed'],['icao','ICAO'],['law','Laws & QCAR'],['defs','Definitions'],['awn','AWN'],['p66','Part 66'],['p145','Part 145'],['ops','Air Ops'],['p21','Part 21 & Certs'],['pm','Part M'],['data','Maint. Data & MEL']];
+const DECKS=[['smart','Smart Review'],['numbers','Numbers'],['missed','Missed'],['all','Mixed 30'],['law','Laws & QCAR'],['icao','ICAO'],['proc','Company Procedures'],['cabin','My Cabin Authorisation'],['p66','Part 66'],['p145','Part 145'],['pm','Part M'],['p21','Part 21 & Certs'],['data','Maint. Data & MEL'],['defs','Definitions'],['awn','AWN'],['ops','Air Ops']];
 const NAME=Object.fromEntries(DECKS);
 // Build full bank: each item {t,q,a,pool(wrongs) or gen ref, n}
 const BANK=Q.map(r=>({t:r[0],q:r[1],a:r[2],w:r[3].split('|'),n:r[4]||''}));
@@ -300,33 +425,31 @@ for(const [t,fq,rq,rf,pairs] of GEN){
   });
 }
 BANK.forEach((b,i)=>b.id=b.t+':'+b.q);
-const FIX=[
-['Category L DOES have subcategories','MCQ Reviewer item 10 says "No Subcategory: B2, C, L".','Part 66 (66.A.3) divides Category L into L1C, L1, L2C, L2, L3H, L3G, L4H, L4G and L5. Your M10 Reviewer has it right: A, B1 and L have subcategories.'],
-['Part 21 is QCAR 1002/2006','MCQ Reviewer item 30 says "QCAR 002 of 2006 Part 21".','Part 21 is QCAR 1002/2006 (amended by QCAR 050 of 2019). QCAR 002 of 2016 is Air Operations.'],
-['Part NCC is Annex VI','MCQ Reviewer item 7 lists "Annex IV: Part NCC" (Annex IV appears twice).','Annex IV is Part CAT; Annex VI is Part NCC.'],
-['Complex aircraft: any ONE criterion','M10 Reviewer lists the aeroplane and helicopter criteria without "or".','Meeting any single criterion makes it complex. Tilt rotor aircraft are also complex (only in the MCQ file).'],
-['Pre-flight inspection is not only the pilot','M10 Reviewer says it "must be carried out by the pilot".','The pilot OR another qualified person may do it, and it need not be an AMO or Part 66 certifying staff.'],
-['ETOPS 180 minutes is for 3 and 4 engine aircraft','MCQ Reviewer says ETOPS covers all passenger operations beyond 180 minutes.','The 180 minute threshold is for passenger aeroplanes with more than two engines. For twins the threshold is 60 minutes. Sources: FAA 14 CFR 121.161, CAAP AC 08-005.'],
-['Placards page number','M10 says p.139, MCQ says p.129.','Minor. Check your book if the board asks for the page.']
-];
+const FIX=[["MOR deadline", "Old board papers: 96 hours.", "Say 72 hours."], ["Component hold period", "Old board papers: 1 day or 2 sectors.", "Newer procedure: 4 days or 8 sectors, whichever is greater."], ["MEL repair interval extension", "Older program: categories B, C and D.", "Newer procedure (TPM Issue 6, 2016): B and C only, one time. QCAA told within 3 days."], ["Who issues ADs", "Old papers: the FAA.", "The authority of the State of Design (FAA for Boeing, EASA for Airbus)."], ["Part 145 approval validity", "Old papers: 12 months.", "Unlimited duration."], ["Noise Certificate on board", "Old board answer: not mandatory.", "Newer documents list: mandatory."], ["JAR 145 and DGAC", "Old papers use JAR 145 and DGAC.", "Today: EASA Part 145 and EASA."], ["NRC", "Old papers: Non-Routine Card.", "Newer TPM: M&E finding work order."], ["Category L subcategories", "MCQ Reviewer says L has no subcategory.", "Category L has subcategories. A, B1 and L have subcategories."], ["Part 21 number", "MCQ Reviewer says \"QCAR 002 of 2006\".", "Part 21 is QCAR 1002/2006. QCAR 002 of 2016 is Air Operations."], ["Part NCC annex", "MCQ Reviewer says Annex IV.", "Part NCC is Annex VI. Annex IV is Part CAT."], ["Complex aircraft", "M10 Reviewer lists the rules without \"or\".", "Any ONE rule is enough. Tilt rotor aircraft are also complex."], ["Pre-flight inspection", "M10 Reviewer says only the pilot.", "The pilot OR another qualified person can do it."], ["ETOPS 180 minutes", "MCQ Reviewer says 180 minutes for all passenger flights.", "180 minutes is for 3 and 4 engine aircraft. Twins: 60 minutes."]];
 let LS=null;try{localStorage.setItem('_t','1');localStorage.removeItem('_t');LS=localStorage}catch(e){}
 let missed=new Set();try{missed=new Set(JSON.parse((LS&&LS.getItem('m10missed'))||'[]'))}catch(e){}
-const save=()=>{try{LS&&LS.setItem('m10missed',JSON.stringify([...missed]))}catch(e){}};
+let lv={};try{lv=JSON.parse((LS&&LS.getItem('m10lv'))||'{}')||{}}catch(e){lv={}}
+const save=()=>{try{LS&&LS.setItem('m10missed',JSON.stringify([...missed]));LS&&LS.setItem('m10lv',JSON.stringify(lv))}catch(e){}};
+const isNum=b=>/(\b\d[\d,]*\s*(hours?|days?|years?|months?|minutes?|weeks?|kg|sectors?|FH|FC|flight hours|persons)\b|^\d[\d ,\-]*( years)?$|FL\d+|\b(19|20)\d\d\b)/i.test(b.a);
+const mastered=b=>(lv[b.id]||0)>=3;
+const daysLeft=()=>{const d=Math.ceil((new Date(2026,11,23)-new Date(new Date().toDateString()))/864e5);return d};
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let deck='all',view='quiz',round=[],pos=0,score=0,answered=null,wrongs=[],query='';
-const inDeck=(b,d)=>d==='all'||(d==='missed'?missed.has(b.id):b.t===d);
-const count=d=>d==='all'?Math.min(30,BANK.length):BANK.filter(b=>inDeck(b,d)).length;
+let deck='smart',view='quiz',round=[],pos=0,score=0,answered=null,wrongs=[],query='';
+const inDeck=(b,d)=>d==='all'||d==='smart'||(d==='missed'?missed.has(b.id):d==='numbers'?isNum(b):b.t===d);
+const count=d=>d==='all'?30:d==='smart'?20:d==='missed'?missed.size:BANK.filter(b=>inDeck(b,d)).length;
+const mcount=d=>BANK.filter(b=>inDeck(b,d)&&mastered(b)).length;
+function smartPick(){const pr=b=>{const l=lv[b.id];if(missed.has(b.id))return 0;if(l===undefined)return 1;return 2+l};const g=shuffle(BANK).sort((x,y)=>pr(x)-pr(y));return g.slice(0,20)}
 function makeQ(b){const opts=shuffle([b.a,...shuffle([...new Set(b.w.filter(x=>x!==b.a))]).slice(0,3)]);return{b,opts}}
-function newRound(list){let items=list||BANK.filter(b=>inDeck(b,deck));items=shuffle(items);if(!list&&deck==='all')items=items.slice(0,30);round=items.map(makeQ);pos=0;score=0;answered=null;wrongs=[]}
-function chips(){$('#chips').innerHTML=DECKS.map(([k,n])=>`<button class="chip" data-d="${k}" aria-pressed="${k===deck}">${esc(n)}<small>${count(k)}</small></button>`).join('')}
+function newRound(list){let items=list||(deck==='smart'?smartPick():BANK.filter(b=>inDeck(b,deck)));items=shuffle(items);if(!list&&deck==='all')items=items.slice(0,30);round=items.map(makeQ);pos=0;score=0;answered=null;wrongs=[]}
+function chips(){$('#chips').innerHTML=DECKS.map(([k,n])=>{const sm=['smart','all','missed'].includes(k)?count(k):mcount(k)+'/'+count(k);return `<button class="chip" data-d="${k}" aria-pressed="${k===deck}">${esc(n)}<small>${sm}</small></button>`}).join('');const m=BANK.filter(mastered).length,dl=daysLeft();$('#stat').innerHTML=`<b>${m}</b> of ${BANK.length} mastered <span>${dl>0?dl+' days to board':dl===0?'Board day. Good luck!':'Board done'}</span><i style="width:${Math.round(m/BANK.length*100)}%"></i>`}
 function renderQuiz(){
   const n=round.length;
-  if(!n){$('#main').innerHTML=`<div class="empty"><p>${deck==='missed'?'No missed questions. Nice work.':'No questions here.'}</p></div>`;return}
+  if(!n){$('#main').innerHTML=`<div class="empty"><p>${deck==='missed'?'No missed questions. Well done.':'No questions here.'}</p></div>`;return}
   if(pos>=n){
     const pct=Math.round(score/n*100);
-    $('#main').innerHTML=`<div class="sheet done"><div class="tag"><span>${esc(NAME[deck])}</span><b>Result</b></div><div class="big">${pct}%</div><p class="sub">${score} of ${n} correct${pct>=75?'. Pass mark level.':'. Keep drilling.'}</p>
+    $('#main').innerHTML=`<div class="sheet done"><div class="tag"><span>${esc(NAME[deck])}</span><b>Result</b></div><div class="big">${pct}%</div><p class="sub">${score} of ${n} correct${pct>=75?'. Good job.':'. Keep practising.'}</p>
     <div class="ctl">${wrongs.length?'<button class="btn" id="retry">Retry the '+wrongs.length+' I missed</button>':''}<button class="btn ghost" id="again">New round</button></div>
     ${wrongs.length?'<div class="miss">'+wrongs.map(b=>`<div><b>${esc(b.q)}</b>${esc(b.a)}</div>`).join('')+'</div>':''}</div>`;return}
   const {b,opts}=round[pos];
@@ -349,8 +472,8 @@ function renderList(){
   <div class="list">${ids.map(b=>`<div class="item"><div class="d"><span>${esc(NAME[b.t])}</span>${missed.has(b.id)?'<b>Missed</b>':''}</div><h3>${esc(b.q)}</h3><p>${esc(b.a)}${b.n?'\n'+esc(b.n):''}</p></div>`).join('')||'<div class="empty">No match.</div>'}</div>`;
 }
 function renderFix(){
-  $('#main').innerHTML=`<p class="sub" style="margin:8px 0 14px">Where your two reviewers disagree or have a mistake. The quiz already uses the corrected answer.</p>`+FIX.map(f=>`<div class="fix"><h3>${esc(f[0])}</h3><p><span class="w">Notes say:</span> ${esc(f[1])}</p><p><b>Correct:</b> ${esc(f[2])}</p></div>`).join('')+
-  `<div class="howto"><b>Offline app</b><br>Works without internet once opened. Your Missed pile is saved on this phone only.</div>`;
+  $('#main').innerHTML=`<p class="sub" style="margin:8px 0 14px">Old answers vs correct answers. The quiz already uses the correct answer.</p>`+FIX.map(f=>`<div class="fix"><h3>${esc(f[0])}</h3><p><span class="w">Notes say:</span> ${esc(f[1])}</p><p><b>Correct:</b> ${esc(f[2])}</p></div>`).join('')+
+  `<div class="howto"><b>How to memorise</b><br>1. Do Smart Review every day (20 questions). It repeats your weak questions.<br>2. Do Numbers until it is all green.<br>3. Clear your Missed pile before you sleep.<br>A question is \"mastered\" after you get it right 3 times in a row. Works offline. Progress is saved on this phone only.</div>`;
 }
 function render(){
   for(const [id,v] of [['tQuiz','quiz'],['tList','list'],['tFix','fix']])$('#'+id).setAttribute('aria-pressed',view===v);
@@ -359,7 +482,7 @@ function render(){
   if(view==='quiz')renderQuiz();else if(view==='list')renderList();else renderFix();
 }
 function pick(i){if(answered!==null)return;const {b,opts}=round[pos];answered=i;
-  if(opts[i]===b.a){score++;missed.delete(b.id)}else{missed.add(b.id);wrongs.push(b)}save();chips();renderQuiz()}
+  if(opts[i]===b.a){score++;missed.delete(b.id);lv[b.id]=Math.min(5,(lv[b.id]||0)+1)}else{missed.add(b.id);lv[b.id]=0;wrongs.push(b)}save();chips();renderQuiz()}
 document.addEventListener('click',e=>{
   const t=e.target.closest('button');if(!t)return;
   if(t.dataset.d){deck=t.dataset.d;query='';if(view==='quiz')newRound();render();return}
