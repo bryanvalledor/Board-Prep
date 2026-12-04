@@ -12,49 +12,78 @@
 <link rel="icon" href="icon-192.png">
 <title>M10 Board Quiz</title>
 <style>
-/* VOICE: calm, drilled, like a licence exam
+/* VOICE: bright, energetic study app
    IDEA: an exam paper question sheet with tick boxes
    PICTURE: the question and four large answer rows, top of the screen
    COLOUR and TYPE: steel panel, black ink, white sheet, alarm red accent, green tick; Inter Tight + Inter
    LAYOUT: one column, topic chips, score strip, question, options, next */
-:root{color-scheme:light dark;--bg:light-dark(#d5dbe0,#16191c);--panel:light-dark(#c4ccd3,#1f2327);--card:light-dark(#fff,#23282d);--ink:light-dark(#0b0d0f,#eef1f3);--mute:light-dark(#4a535b,#9aa4ad);--line:light-dark(#aab4bd,#353b41);--red:#e8251a;--redbg:light-dark(#fde4e2,#3a1614);--ok:light-dark(#127a3c,#4fd17f);--okbg:light-dark(#dcf3e5,#12301e);--btn:light-dark(#0b0d0f,#eef1f3);--btnInk:light-dark(#fff,#0b0d0f)}
+:root{color-scheme:light dark;--bg:light-dark(#eef3fb,#0b1220);--panel:light-dark(#e1e9f6,#1b2740);--card:light-dark(#ffffff,#131c2e);--ink:light-dark(#0f172a,#eef2fb);--mute:light-dark(#55627a,#93a3bf);--line:light-dark(#c9d5e8,#2b3a57);--red:#ef4444;--redbg:light-dark(#fde8e8,#3b1518);--ok:light-dark(#16a34a,#4ade80);--okbg:light-dark(#dcfce7,#0f2e1c);--blue:#2563eb;--orange:#f97316;--btn:#2563eb;--btnInk:#ffffff;--tc:#2563eb}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
 .wrap{max-width:720px;margin:0 auto;padding:max(16px,env(safe-area-inset-top)) 16px max(24px,env(safe-area-inset-bottom))}
-header{display:flex;align-items:end;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{display:flex;align-items:end;justify-content:space-between;gap:12px;flex-wrap:wrap;background:linear-gradient(120deg,#2563eb,#0ea5e9 55%,#14b8a6);color:#fff;border-radius:20px;padding:16px 16px 14px;box-shadow:0 10px 24px -12px rgba(37,99,235,.7)}
+header .sub{color:rgba(255,255,255,.85)}
+header .tabs{background:rgba(255,255,255,.18)}
+header .tabs button{color:#fff}
+header .tabs button[aria-pressed=true]{background:#fff;color:#1d4ed8}
 h1{font:700 clamp(26px,6vw,36px)/1.05 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;margin:4px 0 2px;text-wrap:balance}
 .sub{color:var(--mute);font-size:14px;margin:0}
 .tabs{display:flex;gap:4px;background:var(--panel);padding:4px;border-radius:12px}
 .tabs button{border:0;background:none;color:var(--ink);font:600 14px -apple-system,BlinkMacSystemFont,system-ui,sans-serif;padding:0 14px;min-height:40px;border-radius:9px;cursor:pointer}
 .tabs button[aria-pressed=true]{background:var(--card);box-shadow:0 1px 3px rgba(0,0,0,.15)}
-.stat{position:relative;margin-top:12px;padding:10px 12px;border-radius:12px;background:var(--panel);font-size:14px;color:var(--mute);overflow:hidden}.stat b{color:var(--ink);font-size:16px}.stat span{float:right;color:var(--red);font-weight:600}.stat i{position:absolute;left:0;bottom:0;height:4px;background:var(--ok)}
+.stat{position:relative;margin-top:12px;padding:10px 12px;border-radius:12px;background:var(--panel);font-size:14px;color:var(--mute);overflow:hidden}.stat b{color:var(--ink);font-size:16px}.stat span{float:right;color:var(--orange);font-weight:700}.stat i{position:absolute;left:0;bottom:0;height:5px;background:linear-gradient(90deg,#22c55e,#14b8a6)}
 .chips{display:flex;gap:8px;overflow-x:auto;padding:14px 0 10px;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
 .chip{flex:none;border:1px solid var(--line);background:transparent;color:var(--ink);font:500 14px -apple-system,BlinkMacSystemFont,system-ui,sans-serif;padding:0 14px;min-height:40px;border-radius:20px;cursor:pointer;white-space:nowrap}
-.chip[aria-pressed=true]{background:var(--btn);color:var(--btnInk);border-color:var(--btn)}
+.chip{border-color:color-mix(in srgb,var(--c,#2563eb) 45%,transparent);color:var(--ink)}
+.chip[aria-pressed=true]{background:var(--c,#2563eb);color:#fff;border-color:var(--c,#2563eb)}
 .chip small{opacity:.65;margin-left:4px}
 .meta{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--mute);margin:4px 2px 8px;gap:8px}
 .meta b{color:var(--ink)}
 .bar{height:6px;background:var(--panel);border-radius:3px;overflow:hidden;margin:0 2px 14px}
-.bar i{display:block;height:100%;background:var(--red);width:0;transition:width .3s}
-.sheet{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 18px 18px;box-shadow:0 12px 30px -14px rgba(0,0,0,.35)}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--orange),#ec4899);width:0;transition:width .3s}
+.sheet{background:var(--card);border:1px solid var(--line);border-top:6px solid var(--tc);border-radius:18px;padding:20px 18px 18px;box-shadow:0 12px 30px -14px rgba(0,0,0,.35)}
 .tag{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);border-bottom:1px dashed var(--line);padding-bottom:10px;margin-bottom:14px;gap:8px}
 .tag b{color:var(--red);font-weight:600}
+.tag .tp{background:color-mix(in srgb,var(--tc) 14%,transparent);color:var(--tc);font-weight:700;padding:2px 10px;border-radius:12px}
 .q{font:600 clamp(20px,5vw,26px)/1.28 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;margin:0 0 16px;text-wrap:pretty}
 .opts{display:grid;gap:10px}
 .opt{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;align-items:center;text-align:left;width:100%;min-height:54px;padding:10px 12px;border:2px solid var(--line);border-radius:14px;background:transparent;color:var(--ink);font:500 16px/1.35 -apple-system,BlinkMacSystemFont,system-ui,sans-serif;cursor:pointer;white-space:pre-line}
-.opt .L{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;border:2px solid var(--line);font-weight:600;font-size:14px}
+.opt .L{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;border:2px solid var(--tc);color:var(--tc);font-weight:700;font-size:14px}
 .opt:disabled{cursor:default;color:var(--ink)}
 .opt.ok{border-color:var(--ok);background:var(--okbg)}.opt.ok .L{background:var(--ok);border-color:var(--ok);color:var(--card)}
 .opt.bad{border-color:var(--red);background:var(--redbg)}.opt.bad .L{background:var(--red);border-color:var(--red);color:#fff}
 .opt.dim{opacity:.55}
-.fb{margin-top:14px;padding:12px 14px;border-radius:12px;font-size:15px;background:var(--panel)}
-.fb b.y{color:var(--ok)}.fb b.n{color:var(--red)}
-.fb p{margin:6px 0 0;white-space:pre-line}
+.fb{margin-top:16px;padding:14px 16px;border-radius:14px;font-size:16px;border:2px solid;border-left-width:8px}
+.fb.good{background:var(--okbg);border-color:var(--ok)}
+.fb.wrong{background:var(--redbg);border-color:var(--red)}
+.fb .head{display:block;font:700 22px/1.2 -apple-system,BlinkMacSystemFont,system-ui,sans-serif;margin-bottom:4px}
+.fb.good .head{color:var(--ok)}.fb.wrong .head{color:var(--red)}
+.fb .ans{display:block;margin-top:6px;font-size:13px;font-weight:600;text-transform:none;color:var(--mute)}
+.fb .ansv{display:block;font-size:19px;font-weight:700;line-height:1.3;color:var(--ink);margin-top:2px}
+.fb .tip{margin:10px 0 0;padding-top:10px;border-top:1px dashed var(--line);white-space:pre-line;font-size:15px}
+.fb .tip b{color:var(--ink)}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.fb.wrong{animation:shake .3s ease 1}
+@media (prefers-reduced-motion:reduce){.fb.wrong{animation:none}}
 .ctl{display:flex;gap:10px;margin-top:14px}
 .btn{flex:1;min-height:54px;border-radius:14px;font:600 16px -apple-system,BlinkMacSystemFont,system-ui,sans-serif;cursor:pointer;border:2px solid var(--btn);background:var(--btn);color:var(--btnInk)}
 .btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn{box-shadow:0 6px 16px -8px rgba(37,99,235,.8)}.btn.ghost{box-shadow:none}
+.mode{display:flex;gap:4px;background:var(--panel);padding:4px;border-radius:12px;margin:2px 0 12px}
+.mode button{flex:1;border:0;background:none;color:var(--mute);font:700 15px -apple-system,BlinkMacSystemFont,system-ui,sans-serif;min-height:42px;border-radius:9px;cursor:pointer}
+.mode button[aria-pressed=true]{background:var(--orange);color:#fff}
+.rin{width:100%;min-height:96px;font:16px/1.4 -apple-system,BlinkMacSystemFont,system-ui,sans-serif;padding:12px 14px;border-radius:12px;border:2px dashed var(--line);background:var(--bg);color:var(--ink);resize:vertical}
+.rin:focus{border-style:solid;border-color:var(--tc);outline:none}
+.hint{font-size:13px;color:var(--mute);margin:8px 2px 0}
+.reveal{margin-top:14px;padding:14px 16px;border-radius:14px;border:2px solid var(--blue);border-left-width:8px;background:color-mix(in srgb,var(--blue) 10%,var(--card))}
+.reveal .ans{display:block;font-size:13px;font-weight:600;color:var(--mute)}
+.reveal .ansv{display:block;font-size:19px;font-weight:700;line-height:1.3;margin-top:2px}
+.reveal .mine{margin-top:10px;font-size:15px;color:var(--mute);white-space:pre-line}
+.grade{display:flex;gap:10px;margin-top:14px}
+.grade button{flex:1;min-height:54px;border-radius:14px;font:700 16px -apple-system,BlinkMacSystemFont,system-ui,sans-serif;cursor:pointer;border:0;color:#fff}
+#knew{background:#16a34a}#nope{background:#ef4444}
 .row2{display:flex;justify-content:space-between;gap:8px;margin-top:10px;flex-wrap:wrap;align-items:center}
 .lnk{background:none;border:0;color:var(--mute);font:500 14px -apple-system,BlinkMacSystemFont,system-ui,sans-serif;min-height:44px;padding:0 6px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 button:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-offset:2px}
@@ -79,22 +108,91 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-of
 .howto{font-size:14px;color:var(--mute);margin-top:22px}
 .howto ol{padding-left:20px;margin:6px 0}
 @media (prefers-reduced-motion:reduce){.bar i{transition:none}}
+
+.stat{padding:10px 12px 14px}
+.srow{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.stat .srow span{float:none;color:var(--mute);font-weight:400}.stat .srow .dl{color:var(--orange);font-weight:700}.stat .pill{color:var(--blue);font-weight:700}.stat .pill.fl{color:var(--orange)}
+.s2{margin-top:6px;justify-content:flex-start}
+.pill{font-size:12px;font-weight:700;padding:3px 10px;border-radius:12px;background:color-mix(in srgb,var(--blue) 14%,transparent);color:var(--blue)}
+.pill.fl{background:color-mix(in srgb,var(--orange) 18%,transparent);color:var(--orange)}
+.ring{width:22px;height:22px;border-radius:50%;margin-left:auto;background:conic-gradient(#16a34a calc(var(--p)*1%),color-mix(in srgb,var(--mute) 25%,transparent) 0)}
+.tabs button{padding:0 11px}
+.tag{align-items:center}
+.tools{margin-left:auto;display:flex;gap:6px}
+.ico{border:1px solid var(--line);background:var(--card);color:var(--mute);border-radius:10px;min-height:34px;min-width:34px;padding:0 8px;font:600 13px -apple-system,system-ui,sans-serif;cursor:pointer}
+.ico[aria-pressed=true]{color:#eab308;border-color:#eab308}
+#starB{font-size:18px;line-height:1}
+.combo{display:inline-block;margin-left:10px;padding:3px 10px;border-radius:12px;background:var(--orange);color:#fff;font-weight:800;font-size:14px;vertical-align:middle;animation:pop .35s ease}
+@keyframes pop{0%{transform:scale(.6)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
+.flist{margin-top:12px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+.fh{padding:10px 14px;font-weight:800;font-size:14px;background:color-mix(in srgb,var(--tc) 14%,var(--card));color:var(--tc)}
+.fr{display:grid;grid-template-columns:minmax(70px,auto) minmax(0,1fr);gap:10px;padding:8px 14px;border-top:1px solid var(--line);font-size:14px}
+.fr b{white-space:nowrap}
+.fr.hit{background:var(--okbg);box-shadow:inset 5px 0 0 var(--ok)}
+.fr.hit b,.fr.hit span{font-weight:800}
+.lnk#listB{margin-top:8px}
+.sesbar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:2px 0 10px;padding:10px 14px;border-radius:12px;background:linear-gradient(90deg,var(--orange),#ec4899);color:#fff;font-weight:700;font-size:14px}
+.clock{white-space:nowrap;flex:none;font:800 20px/1 -apple-system,system-ui,sans-serif;font-variant-numeric:tabular-nums;background:rgba(0,0,0,.18);padding:6px 10px;border-radius:10px}
+.games{display:grid;gap:12px}
+.gcard{display:block;width:100%;text-align:left;border:0;border-radius:18px;padding:18px;color:#fff;background:linear-gradient(120deg,var(--g1),var(--g2));box-shadow:0 10px 22px -12px var(--g1);cursor:pointer}
+.gcard b{display:block;font:800 21px/1.2 -apple-system,system-ui,sans-serif;margin-bottom:4px}
+.gcard span{font-size:15px;opacity:.95}
+.lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:8px}
+.lbtn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:10px 12px;min-height:48px;text-align:left;font:600 14px/1.3 -apple-system,system-ui,sans-serif;cursor:pointer}
+.mgrid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:10px}
+.mgrid>div{display:grid;gap:8px;align-content:start}
+.mc{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:10px;min-height:52px;font:600 14px/1.3 -apple-system,system-ui,sans-serif;text-align:left;cursor:pointer}
+.mc.sel{border-color:var(--blue);background:color-mix(in srgb,var(--blue) 14%,var(--card))}
+.mc.ok{border-color:var(--ok);background:var(--okbg);opacity:.75}
+.mc.bad{border-color:var(--red);background:var(--redbg);animation:shake .3s}
+.olist{display:grid;gap:6px;margin-bottom:12px}
+.orow{display:grid;grid-template-columns:minmax(70px,auto) minmax(0,1fr);gap:10px;padding:10px 12px;border-radius:12px;background:var(--okbg);border:2px solid var(--ok);font-size:15px}
+.orow.ph{background:var(--card);border:2px dashed var(--line);color:var(--mute)}
+.opool{display:grid;gap:8px}
+.num{width:100%;font:800 28px -apple-system,system-ui,sans-serif;text-align:center;padding:14px;border-radius:14px;border:2px solid var(--tc);background:var(--bg);color:var(--ink)}
+.h2{font:800 19px -apple-system,system-ui,sans-serif;margin:22px 2px 8px}.h2 small{font-size:14px;color:var(--mute);font-weight:600}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.badge{padding:12px;border-radius:14px;border:1px dashed var(--line);background:var(--card);opacity:.55}
+.badge b{display:block;font-size:15px}.badge span{font-size:12px;color:var(--mute)}
+.badge.on{opacity:1;border:0;background:linear-gradient(120deg,#f59e0b,#f97316);color:#fff}.badge.on span{color:rgba(255,255,255,.9)}
+.miss .x{display:block;color:var(--red);font-size:14px}.miss .v{display:block;color:var(--ok);font-weight:700;font-size:14px}
+.btn.danger{background:var(--red);border-color:var(--red);color:#fff;box-shadow:none}
+.item{border-left:5px solid var(--tc)}
+.mst{font-style:normal;color:var(--ok);font-weight:700}
+.weak{display:grid;gap:8px}
+.wrow{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--tc);border-radius:14px;padding:10px 12px}
+.wtop{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.wgo{border:0;background:var(--tc);color:#fff;border-radius:10px;min-height:36px;padding:0 12px;font:700 13px -apple-system,system-ui,sans-serif;cursor:pointer}
+.wbar{height:8px;border-radius:4px;background:var(--panel);overflow:hidden;margin:8px 0 4px}
+.wbar i{display:block;height:100%}.wbar i.lo{background:var(--red)}.wbar i.mid{background:var(--orange)}.wbar i.hi{background:var(--ok)}
+.wsub{font-size:13px;color:var(--mute)}
+.wchip{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:4px 10px;margin:3px 2px;font:600 13px -apple-system,system-ui,sans-serif;cursor:pointer}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translate(-50%,30px);opacity:0;pointer-events:none;background:#0f172a;color:#fff;padding:12px 18px;border-radius:14px;font-size:15px;text-align:center;transition:.25s;z-index:50;max-width:90vw;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.toast.big{background:linear-gradient(120deg,#f59e0b,#f97316);font-size:17px}
+#fx{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:40}
+#fx i{position:absolute;top:-12px;width:9px;height:14px;border-radius:2px;animation:fall 1.8s ease-in forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(540deg);opacity:.9}}
+@media (prefers-reduced-motion:reduce){.combo,.mc.bad{animation:none}}
 </style>
 </head>
 <body>
 <div class="wrap">
 <header>
-  <div><h1>M10 Board Quiz</h1><p class="sub">Board practice. Pick the right answer.</p></div>
+  <div><h1>M10 Board Quiz</h1><p class="sub">Learn it. Play it. Master it.</p></div>
   <div class="tabs" role="group" aria-label="View">
     <button id="tQuiz" aria-pressed="true">Quiz</button>
+    <button id="tGames" aria-pressed="false">Games</button>
     <button id="tList" aria-pressed="false">Answers</button>
-    <button id="tFix" aria-pressed="false">Check these</button>
+    <button id="tMore" aria-pressed="false">More</button>
   </div>
 </header>
 <div class="stat" id="stat"></div>
 <nav class="chips" id="chips" aria-label="Topics"></nav>
 <main id="main"></main>
 </div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<div id="fx" aria-hidden="true"></div>
 <script>
 {
 // [topic, question, correct answer, "wrong1|wrong2|wrong3", optional note]
@@ -274,6 +372,14 @@ const Q=[
 ['data','The IPC is provided by:','The TC holder (manufacturer)','The operator|The QCAA|The Part 145 organisation'],
 ['data','The ETOPS threshold for TWIN-engine aeroplanes is beyond:','60 minutes from an adequate airport','180 minutes|120 minutes|90 minutes','At approved one-engine-inoperative cruise speed, standard conditions, still air.'],
 ['data','The ETOPS threshold for PASSENGER aeroplanes with MORE than two engines is beyond:','180 minutes','60 minutes|120 minutes|240 minutes','Your MCQ reviewer applies 180 min to all passenger ops. It is for 3 and 4 engine aircraft only.'],
+['proc','How many parts does the QCAA MOE have?','8','7|6|10','The EASA MOE has 7 parts (no Part 6).'],
+['proc','How many parts does the CAME have?','7 (Part 0 to 5, plus 4B)','5|6|8'],
+['proc','Which of these is a supplementary part of the MOE?','Authorised Staff List (ASL)','Continuing Airworthiness Procedures (CAP)|Flight Crew Operating Manual (FCOM)|Minimum Equipment List (MEL)'],
+['proc','Which of these is a document that is part of the CAME?','Continuing Airworthiness Procedures (CAP)','Capability Register|Shelf Life Manual|NDT Written Practices'],
+['proc','Who controls the TPM?','Technical Publications Unit','Quality Assurance|Line Maintenance|Engineering'],
+['proc','Is compliance with the TPM mandatory?','Yes, always','Only for line maintenance|Only for certifying staff|No, it is guidance'],
+['proc','No addition to the Capability Register can be made without:','QCAA approval','The Accountable Manager only|The shop supervisor|EASA approval'],
+['proc','Before adding to the Capability Register, what must be done?','A proof of capability demonstration, witnessed by a QA engineer','A QCAA audit|A test flight|Nothing'],
 ['data','All Weather Operations maintenance requirements support QCAA approval of:','Cat II / Cat III landing minima and low visibility take-off','ETOPS|RVSM|PBN'],
 ["law", "What was the old name of the QCAA before 2001?", "Department of Civil Aviation and Meteorology", "General Directorate of Air Transport|Qatar Aviation Board|Ministry of Civil Aviation", "Decree-Law 16 of 2001 turned it into the Civil Aviation Authority."],
 ["law", "On the QCAA website, which law is marked as cancelled?", "Law No. 16 of 2001", "Law No. 15 of 2002|Law No. 3 of 2011|Amiri Decision No. 66 of 2018", "Law 16 of 2001 created the CAA but is now cancelled. Amiri Decision 66 of 2018 reorganised the QCAA. Law 15 of 2002 (as amended) is still in force."],
@@ -412,11 +518,55 @@ const GEN=[
 ['pm','Part M Subpart %k is:',null,null,[['F','Maintenance Organisation (MO)'],['G','Continuing Airworthiness Management Organisation (CAMO)'],['H','Certificate of Release to Service (CRS)'],['I','Airworthiness Review Certificate (ARC)']]],
 ['data','MEL Category %k: rectification interval is:',null,null,[['A','No standard interval (per MMEL Remarks column)'],['B','3 consecutive calendar days'],['C','10 consecutive calendar days'],['D','120 consecutive calendar days']]],
 ['data','ATA chapters %k are:','%v is which ATA chapter range?','Chapters %k',[['1-19','Aircraft General'],['20-49','Aircraft Systems'],['50-59','Structures'],['60-69','Propellers / Rotors'],['70-89','Power Plant']]],
-['data','AMM page block %k is:','Which AMM page block is %v?','%k',[['1-99','Description and Operation'],['100-199','Troubleshooting'],['200-299','Maintenance Practices'],['300-399','Servicing'],['400-499','Removal / Installation'],['500-599','Adjustment / Test'],['600-699','Inspection / Check'],['700-799','Cleaning / Painting'],['800-899','Repairs']]]
+['data','AMM page block %k is:','Which AMM page block is %v?','%k',[['1-99','Description and Operation'],['100-199','Troubleshooting'],['200-299','Maintenance Practices'],['300-399','Servicing'],['400-499','Removal / Installation'],['500-599','Adjustment / Test'],['600-699','Inspection / Check'],['700-799','Cleaning / Painting'],['800-899','Repairs']]],
+['proc','CAME %k is:','In the CAME, which part is "%v"?','%k',[['Part 0','General Organisation'],['Part 1','Continuing Airworthiness Management Procedures'],['Part 2','Quality System'],['Part 3','Contracted Maintenance'],['Part 4','Airworthiness Review Procedures'],['Part 4B','Permit to Fly Procedures'],['Part 5','Appendices']]],
+['proc','CAP %k is:','In the CAP, which part is "%v"?','%k',[['Part 0','General'],['Part 1','Continuing Airworthiness Management Procedures'],['Part 2','Quality System Procedures'],['Part 3','Contracted Maintenance Procedures'],['Part 4','Airworthiness Review Procedures'],['Part 4B','Permit to Fly Procedures'],['Part A','Appendices']]],
+['proc','QCAA MOE %k is:','In the QCAA MOE, which part is "%v"?','%k',[['Part 0','Introduction'],['Part 1','Management'],['Part 2','Maintenance Procedures'],['Part L2','Additional Line Maintenance Procedures'],['Part 3','Quality System Procedures'],['Part 4','Contracting Operators'],['Part 5','Appendices'],['Part 6','QCAR-Ops Maintenance Procedures']]],
+['proc','TPM %k is:','In the TPM, which part is "%v"?','%k',[['Part 01','General and Administration'],['Part 02','Maintenance Procedures'],['Part 03','Management System Procedures'],['Part 04','Supply Chain Procedures'],['Part 05','Centralized Planning Procedures'],['Part 06','Engineering Procedures'],['Part 07','Workshops Procedures'],['Part 08','Technical Training Procedures'],['Part 09','Warranty / Cost Control Procedures']]],
+['proc','Line Station Manual %k is:','In the Line Station Manual, which part is "%v"?','%k',[['Part 01','General and Administration'],['Part 02','Maintenance Standards / Authorisations / Approvals'],['Part 03','Documentation'],['Part 04','Inspection and Technical Requirements'],['Part 05','Inventory Control Procedures'],['Part 06','Aircraft Ground Handling and Safety Procedures'],['Part 07','Communication Procedures']]]
 ];
-const DECKS=[['smart','Smart Review'],['numbers','Numbers'],['missed','Missed'],['all','Mixed 30'],['law','Laws & QCAR'],['icao','ICAO'],['proc','Company Procedures'],['cabin','My Cabin Authorisation'],['p66','Part 66'],['p145','Part 145'],['pm','Part M'],['p21','Part 21 & Certs'],['data','Maint. Data & MEL'],['defs','Definitions'],['awn','AWN'],['ops','Air Ops']];
+
+const LISTS={
+awn:{t:'QCAA Airworthiness Notices (AWN)',i:[['AWN 9','One-Off Authorisation of Line Maintenance Personnel'],['AWN 11','All Weather Operations'],['AWN 17','Mandatory Modifications, Inspections and Time/Life Limitations'],['AWN 27','ETOPS'],['AWN 28','Recognised qualifications for NDT'],['AWN 32','Conditions to issue C of R, C of A, Noise Certificate and ARC'],['AWN 34','Permit to Fly'],['AWN 35','EDTO airworthiness and reliability requirements'],['AWN 36','Engineers medically unfit or under the influence of drink or drugs'],['AWN 37','Assessing and revalidating Part 147 instructors and examiners'],['AWN 38','Aircraft maintenance type practical training'],['AWN 39','On the Job Training (OJT) for first type'],['AWN 40','Theoretical / practical element of type training']]},
+came:{t:'CAME parts (Continuing Airworthiness Management Exposition)',i:[['Part 0','General Organisation'],['Part 1','Continuing Airworthiness Management Procedures'],['Part 2','Quality System'],['Part 3','Contracted Maintenance'],['Part 4','Airworthiness Review Procedures'],['Part 4B','Permit to Fly Procedures'],['Part 5','Appendices']]},
+cap:{t:'CAP parts (Continuing Airworthiness Procedures)',i:[['Part 0','General'],['Part 1','Continuing Airworthiness Management Procedures'],['Part 2','Quality System Procedures'],['Part 3','Contracted Maintenance Procedures'],['Part 4','Airworthiness Review Procedures'],['Part 4B','Permit to Fly Procedures'],['Part A','Appendices']]},
+camesup:{t:'Documents that are part of the CAME',i:[['1','Continuing Airworthiness Procedures (CAP)'],['2','Register of Approved Companies (RAC)'],['3','Register of Forms and Documents (RFD)'],['4','Line Station Manual (LSM)'],['5','SMS Manual']]},
+moe:{t:'MOE parts (QCAA MOE has 8 parts, EASA MOE has 7, no Part 6)',i:[['Part 0','Introduction'],['Part 1','Management'],['Part 2','Maintenance Procedures'],['Part L2','Additional Line Maintenance Procedures'],['Part 3','Quality System Procedures'],['Part 4','Contracting Operators'],['Part 5','Appendices'],['Part 6','QCAR-Ops Maintenance Procedures']]},
+moesup:{t:'Supplementary parts of the MOE',i:[['1','Technical Procedures Manual (TPM)'],['2','Register of Approved Companies (RAC)'],['3','Authorised Staff List (ASL)'],['4','Capability Register (CR)'],['5','Register of Forms and Documents (RFD)'],['6','NDT Written Practices'],['7','Shelf Life Manual (SLM)']]},
+tpm:{t:'TPM parts (Technical Procedures Manual)',i:[['Part 01','General and Administration'],['Part 02','Maintenance Procedures'],['Part 03','Management System Procedures (old name: Quality Assurance Procedures)'],['Part 04','Supply Chain Procedures'],['Part 05','Centralized Planning Procedures'],['Part 06','Engineering Procedures'],['Part 07','Workshops Procedures'],['Part 08','Technical Training Procedures'],['Part 09','Warranty / Cost Control Procedures'],['Part 12','Aircraft Deliveries Procedures'],['Part 14','Nationals Development Programme'],['Part 15','Customer Procedures']]},
+lsm:{t:'Line Station Manual (LSM) parts',i:[['Part 01','General and Administration'],['Part 02','Maintenance Standards / Authorisations / Approvals'],['Part 03','Documentation'],['Part 04','Inspection and Technical Requirements'],['Part 05','Inventory Control Procedures'],['Part 06','Aircraft Ground Handling and Safety Procedures'],['Part 07','Communication Procedures']]},
+icaoAnnex:{t:'ICAO Annexes to know',i:[['Annex 1','Personnel Licensing'],['Annex 6','Operation of Aircraft'],['Annex 7','Aircraft Nationality and Registration Marks'],['Annex 8','Airworthiness of Aircraft'],['Annex 10','Aeronautical Telecommunications'],['Annex 19','Safety Management']]},
+icaoBodies:{t:'ICAO facts',i:[['Assembly','Sovereign body, all 193 member states'],['Council','Governing body, 36 states, 3-year term, adopts SARPs'],['Secretariat','Working group, headed by the Secretary General'],['Signed','7 December 1944 (Chicago Convention)'],['Came into being','4 April 1947'],['UN link','Through ECOSOC']]},
+laws:{t:'Qatar aviation laws',i:[['Before 2001','Department of Civil Aviation and Meteorology'],['Decree-Law 16 of 2001','Created the Civil Aviation Authority (now listed as cancelled)'],['Law 15 of 2002','Governs all civil aviation in Qatar (still in force)'],['Amendments','Law 21 of 2008, Law 3 of 2011, Law 15 of 2018'],['Amiri Decision 66 of 2018','Reorganised the QCAA'],['Amiri Decision 44 of 2026','New QCAA President: Nasser Saeed Mohammed Al Suwaidi']]},
+qcars:{t:'QCARs',i:[['QCAR 1001/2006','Part 47, aircraft registration (amended by QCAR 059 of 2020)'],['QCAR 1002/2006','Part 21, certification (amended by QCAR 050 of 2019)'],['QCAR 1003/2006','Part M, 145, 66, 147, T, ML, CAMO, CAO (amended by QCAR 064 of 2020, from 26 Aug 2020)'],['QCAR 002/2016','Air Operations (amended by QCAR 065 of 2020)']]},
+q1003:{t:'QCAR 1003/2006 Annexes',i:[['Annex I','Part M (Continuing Airworthiness)'],['Annex II','Part 145 (Maintenance Organisation)'],['Annex III','Part 66 (Certifying Staff)'],['Annex IV','Part 147 (Maintenance Training Organisation)'],['Annex Va','Part T (aircraft registered in a foreign country)'],['Annex Vb','Part ML (light aircraft)'],['Annex Vc','Part CAMO'],['Annex Vd','Part CAO']]},
+q002:{t:'QCAR 002/2016 Air Operations Annexes',i:[['Annex I','Definitions'],['Annex II','Part ARO (Authority Requirements)'],['Annex III','Part ORO (Organisation Requirements)'],['Annex IV','Part CAT (Commercial Air Transport)'],['Annex V','Part SPA (Specific Approvals)'],['Annex VI','Part NCC (Non-commercial, complex aircraft)'],['Annex VII','Part NCO (Non-commercial, other aircraft)'],['Annex VIII','Part SPO (Specialised Operations)'],['Annex IX','Part REC (Recreational)'],['Annex X','Part CC (Cabin Crew)']]},
+pmSub:{t:'Part M Subparts',i:[['Subpart F','Maintenance Organisation (non-complex aircraft)'],['Subpart G','CAMO (now replaced by Part CAMO, Annex Vc)'],['Subpart H','Certificate of Release to Service (CRS)'],['Subpart I','Airworthiness Review Certificate (ARC)']]},
+classes:{t:'Part 145 class ratings',i:[['Class A','Aircraft (base or line), parts only while fitted'],['Class B','Engines and APU (uninstalled)'],['Class C','Components (uninstalled, not engines or APU)'],['Class D','Specialised services, e.g. D1 NDT']]},
+subcats:{t:'Licence categories and subcategories',i:[['A1 / B1.1','Aeroplanes Turbine'],['A2 / B1.2','Aeroplanes Piston'],['A3 / B1.3','Helicopters Turbine'],['A4 / B1.4','Helicopters Piston'],['B2','All aircraft, avionics (no subcategory)'],['B2L','All except Group 1, needs a system rating'],['B3','Piston non-pressurised aeroplanes 2,000 kg and below'],['L','Has subcategories L1C to L5'],['C','Base maintenance, whole aircraft (no subcategory)']]},
+groups:{t:'Aircraft groups',i:[['Group 1','Complex aircraft, multi-engine helicopters, above FL290, fly-by-wire'],['Group 2a','Single turboprop aeroplanes'],['Group 2b','Single turbine helicopters'],['Group 2c','Single piston helicopters'],['Group 3','Piston aeroplanes (not Group 1)'],['Group 4','Sailplanes, balloons, airships']]},
+experience:{t:'Basic experience (years)',i:[['A, B1.2, B1.4, B3','3 - 2 - 1'],['B2, B1.1, B1.3','5 - 3 - 2'],['B2L','3 - 2 - 1'],['L','2 - 1'],['C on complex aircraft','3 - 5'],['C on other aircraft','3'],['Meaning of 5-3-2','5 no training, 3 trade training, 2 Part 147 course']]},
+knowLevels:{t:'Basic knowledge levels',i:[['Level 1','Familiarisation with the principal elements'],['Level 2','General knowledge, and able to apply it'],['Level 3','Detailed knowledge, able to combine and apply it']]},
+typeLevels:{t:'Type training levels',i:[['Level 1','Brief overview of airframe, systems and powerplant'],['Level 2','Basic systems overview, servicing, minor troubleshooting'],['Level 3','Detailed: removal/installation, BITE, troubleshooting to AMM level']]},
+mel:{t:'MEL repair interval categories',i:[['Category A','As written in the MEL remarks'],['Category B','3 consecutive calendar days'],['Category C','10 consecutive calendar days'],['Category D','120 consecutive calendar days'],['Counting','Do not count the day the defect was found'],['Extension','B and C only, once, QCAA told within 3 days']]},
+ata:{t:'ATA chapter groups',i:[['1-19','Aircraft General'],['20-49','Aircraft Systems'],['50-59','Structures'],['60-69','Propellers / Rotors'],['70-89','Power Plant'],['Cabin','25 Furnishings, 26 Fire, 33 Lights, 35 Oxygen, 38 Water/Waste, 44 Cabin Systems, 52 Doors']]},
+pages:{t:'AMM page blocks',i:[['1-99','Description and Operation'],['100-199','Troubleshooting'],['200-299','Maintenance Practices'],['300-399','Servicing'],['400-499','Removal / Installation'],['500-599','Adjustment / Test'],['600-699','Inspection / Check'],['700-799','Cleaning / Painting'],['800-899','Repairs']]},
+forms:{t:'QCAA forms',i:[['Form 1','Authorised release certificate (parts)'],['Form 2','Application for organisation approval'],['Form 3','Maintenance Organisation Approval certificate'],['Form 15a','ARC issued by the QCAA'],['Form 15b','ARC issued by the CAMO'],['Form 15c','ARC for ELA1 by Part 145 / Subpart F'],['Form 19','Application for AML'],['Form 20a','Permit to Fly by the QCAA'],['Form 20b','Permit to Fly by the CAMO'],['Form 26','Aircraft Maintenance Licence'],['Form 45','Noise Certificate']]},
+docs:{t:'Mandatory documents on board',i:[['1','Certificate of Registration'],['2','Certificate of Airworthiness'],['3','Airworthiness Review Certificate'],['4','Certificate of Maintenance Review'],['5','SMI CRS'],['6','Radio Station Licence'],['7','Certificate of Insurance'],['8','Noise Certificate'],['9','Air Operator Certificate'],['10','Part M approval certificate'],['Folder sections','1 mandatory (every departure), 2 company (Doha only), 3 maintenance + placards (weekly check)'],['Placards','NO EXIT 1, DO NOT USE THIS TOILET 2, INOPERATIVE 1, DO NOT USE THIS SEAT 2']]},
+robbery:{t:'Robbery procedure',i:[['Approval','MOCC must approve first'],['Source 1','Technical bonded stores'],['Source 2','Workshops'],['Source 3','Aircraft in maintenance'],['Source 4','Aircraft on standby'],['Labels','Two: on the donor area and on the control column'],['Recorders','Only if the data is copied first'],['No release cert','30 FH or return to base, raise ADD']]},
+reports:{t:'Occurrence reports',i:[['ASR','Air Safety Report, raised by the captain (in flight)'],['TOR','Technical Occurrence Report, raised by maintenance (on ground)'],['MOR','Mandatory Occurrence Report, to the authority within 72 hours'],['Incident report','Part 1 within 1 hour, Part 2 within 4 hours'],['ETOPS diversion','Reported to QCAA within 72 hours']]},
+deferrals:{t:'Deferred defect types',i:[['MDD','MEL deferred defect (red pouch)'],['ADD','Acceptable deferred defect (yellow pouch)'],['BDD','Base deferred defect, from ADD over 800 FH / 200 FC / 45 days'],['CDD','Cabin deferred defect']]},
+complex:{t:'Complex motor-powered aircraft (any ONE is enough)',i:[['Aeroplane','MTOM over 5,700 kg'],['Aeroplane','More than 19 passenger seats'],['Aeroplane','Minimum crew of 2 pilots'],['Aeroplane','Turbojet, or more than one turboprop'],['Helicopter','MTOM over 3,175 kg, more than 9 seats, or 2 pilots'],['Tilt rotor','Always complex']]},
+cabin:{t:'My B1 Limited-Cabin authorisation (TPM 3.2.3 App 06)',i:[['1','Portable emergency equipment, cockpit and cabin'],['2','Troubleshoot and fix defects in the passenger cabin'],['3','Crew and passenger seats'],['4','Storage compartments'],['5','Galley and lavatory equipment'],['6','Non-structural cabin panels'],['7','Cabin MTCs, ESWCs and EOs'],['8','Cabin tasks: transit, daily, weekly, A and C checks'],['9','Cabin parts under the robbery procedure'],['Test limit','Inspection or simple operational test only'],['OJT','4 months first time, 2 weeks with related authorisation']]},
+numbersCo:{t:'Company time limits',i:[['Component hold','4 days or 8 sectors'],['Concession to QCAA','30 days'],['Fitness for Flight cert','7 days'],['Ferry form to QCAA','10 days'],['Duplicate inspection 2nd part','Within 24 hours'],['AOG documents','Within 3 weeks'],['Tech log original','3 years'],['Tech log blue copy','3 months'],['Spillage re-inspection','14 days'],['Flight test form','24 hours to Quality, QCAA within 30 days']]}
+};
+
+const FIX=[["MOR deadline", "Old board papers: 96 hours.", "72 hours."], ["Component hold period", "Old board papers: 1 day or 2 sectors.", "4 days or 8 sectors, whichever is greater."], ["MEL repair interval extension", "Older program: categories B, C and D.", "B and C only, one time. QCAA told within 3 days."], ["Who issues ADs", "Old papers: the FAA.", "The authority of the State of Design."], ["Part 145 approval validity", "Old papers: 12 months.", "Unlimited duration."], ["Noise Certificate on board", "Old board answer: not mandatory.", "Mandatory."], ["Law No. 16 of 2001", "Old reviewers: current law.", "The QCAA now lists it as cancelled. Law 15 of 2002 is in force."], ["JAR 145 and DGAC", "Old papers use JAR 145 and DGAC.", "Today: EASA Part 145 and EASA."], ["NRC", "Old papers: Non-Routine Card.", "Newer TPM: M&E finding work order."], ["TPM Part 3", "Old TPM: Quality Assurance Procedures.", "Newer TPM: Management System Procedures."], ["Category L subcategories", "MCQ Reviewer says L has no subcategory.", "A, B1 and L have subcategories."], ["Part 21 number", "MCQ Reviewer says \"QCAR 002 of 2006\".", "Part 21 is QCAR 1002/2006."], ["Part NCC annex", "MCQ Reviewer says Annex IV.", "Annex VI. Annex IV is Part CAT."], ["Complex aircraft", "M10 Reviewer lists the rules without \"or\".", "Any ONE rule is enough. Tilt rotor is always complex."], ["Pre-flight inspection", "M10 Reviewer says only the pilot.", "The pilot OR another qualified person."], ["ETOPS 180 minutes", "MCQ Reviewer: 180 minutes for all passenger flights.", "180 for 3 and 4 engine aircraft. Twins: 60 minutes."]];
+const DECKS=[['smart','Smart Review'],['numbers','Numbers'],['missed','Missed'],['starred','Starred'],['all','Mixed 30'],['law','Laws & QCAR'],['icao','ICAO'],['proc','Company Procedures'],['cabin','My Cabin Authorisation'],['p66','Part 66'],['p145','Part 145'],['pm','Part M'],['p21','Part 21 & Certs'],['data','Maint. Data & MEL'],['defs','Definitions'],['awn','AWN'],['ops','Air Ops']];
 const NAME=Object.fromEntries(DECKS);
-// Build full bank: each item {t,q,a,pool(wrongs) or gen ref, n}
+const COL={smart:'#2563eb',numbers:'#f59e0b',missed:'#ef4444',starred:'#eab308',all:'#64748b',law:'#2563eb',icao:'#0891b2',proc:'#f97316',cabin:'#db2777',p66:'#7c3aed',p145:'#16a34a',pm:'#0d9488',p21:'#ca8a04',data:'#dc2626',defs:'#4f46e5',awn:'#9333ea',ops:'#0284c7'};
+const TOPICS=DECKS.filter(d=>!['smart','numbers','missed','starred','all'].includes(d[0])).map(d=>d[0]);
+// ---------- build bank ----------
 const BANK=Q.map(r=>({t:r[0],q:r[1],a:r[2],w:r[3].split('|'),n:r[4]||''}));
 for(const [t,fq,rq,rf,pairs] of GEN){
   const vals=pairs.map(p=>p[1]),keys=pairs.map(p=>rf?rf.replace('%k',p[0]):p[0]);
@@ -425,83 +575,253 @@ for(const [t,fq,rq,rf,pairs] of GEN){
     if(rq)BANK.push({t,q:rq.replace('%v',p[1]),a:keys[i],w:keys.filter((v,j)=>j!==i),n:''});
   });
 }
-BANK.forEach((b,i)=>b.id=b.t+':'+b.q);
-const FIX=[["MOR deadline", "Old board papers: 96 hours.", "Say 72 hours."], ["Component hold period", "Old board papers: 1 day or 2 sectors.", "Newer procedure: 4 days or 8 sectors, whichever is greater."], ["MEL repair interval extension", "Older program: categories B, C and D.", "Newer procedure (TPM Issue 6, 2016): B and C only, one time. QCAA told within 3 days."], ["Who issues ADs", "Old papers: the FAA.", "The authority of the State of Design (FAA for Boeing, EASA for Airbus)."], ["Part 145 approval validity", "Old papers: 12 months.", "Unlimited duration."], ["Noise Certificate on board", "Old board answer: not mandatory.", "Newer documents list: mandatory."], ["JAR 145 and DGAC", "Old papers use JAR 145 and DGAC.", "Today: EASA Part 145 and EASA."], ["NRC", "Old papers: Non-Routine Card.", "Newer TPM: M&E finding work order."], ["Category L subcategories", "MCQ Reviewer says L has no subcategory.", "Category L has subcategories. A, B1 and L have subcategories."], ["Part 21 number", "MCQ Reviewer says \"QCAR 002 of 2006\".", "Part 21 is QCAR 1002/2006. QCAR 002 of 2016 is Air Operations."], ["Part NCC annex", "MCQ Reviewer says Annex IV.", "Part NCC is Annex VI. Annex IV is Part CAT."], ["Complex aircraft", "M10 Reviewer lists the rules without \"or\".", "Any ONE rule is enough. Tilt rotor aircraft are also complex."], ["Pre-flight inspection", "M10 Reviewer says only the pilot.", "The pilot OR another qualified person can do it."], ["ETOPS 180 minutes", "MCQ Reviewer says 180 minutes for all passenger flights.", "180 minutes is for 3 and 4 engine aircraft. Twins: 60 minutes."]];
+{const seen=new Set();for(let i=BANK.length-1;i>=0;i--){const id=BANK[i].t+':'+BANK[i].q;if(seen.has(id))BANK.splice(i,1);else seen.add(id)}}
+BANK.forEach(b=>b.id=b.t+':'+b.q);
+// ---------- list mapping ----------
+const LMAP=[[/CAME belongs/,'pmSub'],[/supplementary part of the MOE/,'moesup'],[/part of the CAME/,'camesup'],[/[Bb]asic experience|experience for Cat|Part 147 (basic )?course|without a Part 147/,'experience'],[/\bAWN\b|Airworthiness Notice/i,'awn'],[/\bCAME\b/,'came'],[/\bCAP\b/,'cap'],[/\bMOE\b/,'moe'],[/\bTPM\b/,'tpm'],[/Line Station Manual|\bLSM\b/,'lsm'],[/ICAO Annex|which ICAO annex|ICAO annexes/i,'icaoAnnex'],[/ICAO|Assembly|Council|Secretariat|SARPs|Chicago/i,'icaoBodies'],[/QCAR 1003\/2006 Annex|Annex of QCAR 1003|Part T\b|Part ML\b|Part CAO\b/,'q1003'],[/QCAR 002|Air Ops|Air Operations/,'q002'],[/Law No|decree|cancelled|old name of the QCAA|QCAA President|Amiri|Law 16|Law 15/i,'laws'],[/QCAR|Part 47|Part 21 \(/,'qcars'],[/Subpart [FGHI]\b|CAME belongs/,'pmSub'],[/[Cc]lass rating/,'classes'],[/[Ss]ubcategor|B1\.[1-4]|matching A sub/,'subcats'],[/Group [1-4]|sub-group/,'groups'],[/[Bb]asic experience|experience for Cat|Part 147 (basic )?course|without a Part 147/,'experience'],[/[Bb]asic knowledge Level/,'knowLevels'],[/[Tt]ype training Level/,'typeLevels'],[/MEL [Cc]ategor|MEL extension|repair interval/i,'mel'],[/\bATA\b/,'ata'],[/page block/,'pages'],[/Form \d|QCAA Form/,'forms'],[/on board|documents folder|placard/i,'docs'],[/[Rr]ob/,'robbery'],[/\bASR\b|\bTOR\b|\bMOR\b|[Ii]ncident report|occurrence report/,'reports'],[/\bMDD|\bADD|\bBDD|\bCDD/,'deferrals'],[/complex motor-powered|COMPLEX|tilt rotor|turbojet/i,'complex'],[/[Cc]abin authorisation|B1 Limited|task groups|OJT/,'cabin'],[/\bhold\b|[Cc]oncession|Fitness for Flight|Ferry|[Dd]uplicate inspection|AOG|blue copy|top copy|[Ss]pillage|test flight/i,'numbersCo']];
+const listFor=b=>{for(const [re,k] of LMAP)if(re.test(b.q))return LISTS[k]?k:null;return null};
+const ORDERABLE=['came','cap','moe','tpm','lsm','pages','q1003','q002','icaoAnnex','typeLevels','knowLevels'];
+const MATCHABLE=['awn','came','cap','moe','tpm','lsm','icaoAnnex','q1003','q002','pmSub','classes','subcats','groups','pages','forms','reports','deferrals','numbersCo','ata','mel'];
+// ---------- storage ----------
 let LS=null;try{localStorage.setItem('_t','1');localStorage.removeItem('_t');LS=localStorage}catch(e){}
-let missed=new Set();try{missed=new Set(JSON.parse((LS&&LS.getItem('m10missed'))||'[]'))}catch(e){}
-let lv={};try{lv=JSON.parse((LS&&LS.getItem('m10lv'))||'{}')||{}}catch(e){lv={}}
-const save=()=>{try{LS&&LS.setItem('m10missed',JSON.stringify([...missed]));LS&&LS.setItem('m10lv',JSON.stringify(lv))}catch(e){}};
-const isNum=b=>/(\b\d[\d,]*\s*(hours?|days?|years?|months?|minutes?|weeks?|kg|sectors?|FH|FC|flight hours|persons)\b|^\d[\d ,\-]*( years)?$|FL\d+|\b(19|20)\d\d\b)/i.test(b.a);
-const mastered=b=>(lv[b.id]||0)>=3;
-const daysLeft=()=>{const d=Math.ceil((new Date(2026,11,23)-new Date(new Date().toDateString()))/864e5);return d};
+const ld=(k,d)=>{try{const v=LS&&LS.getItem(k);return v?JSON.parse(v):d}catch(e){return d}};
+let missed=new Set(ld('m10missed',[])),lv=ld('m10lv',{}),star=new Set(ld('m10star',[])),stats=ld('m10stats',{days:{},best:{},badges:[]});
+stats.days=stats.days||{};stats.best=stats.best||{};stats.badges=stats.badges||[];stats.tp=stats.tp||{};
+let autoRead=false;try{autoRead=(LS&&LS.getItem('m10auto'))==='1'}catch(e){}
+let mode='mcq';try{mode=(LS&&LS.getItem('m10mode'))||'mcq'}catch(e){}
+const save=()=>{try{if(!LS)return;LS.setItem('m10missed',JSON.stringify([...missed]));LS.setItem('m10lv',JSON.stringify(lv));LS.setItem('m10star',JSON.stringify([...star]));LS.setItem('m10stats',JSON.stringify(stats))}catch(e){}};
+// ---------- helpers ----------
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let deck='smart',view='quiz',round=[],pos=0,score=0,answered=null,wrongs=[],query='';
-const inDeck=(b,d)=>d==='all'||d==='smart'||(d==='missed'?missed.has(b.id):d==='numbers'?isNum(b):b.t===d);
-const count=d=>d==='all'?30:d==='smart'?20:d==='missed'?missed.size:BANK.filter(b=>inDeck(b,d)).length;
+const isNum=b=>/(\b\d[\d,]*\s*(hours?|days?|years?|months?|minutes?|weeks?|kg|sectors?|FH|FC|flight hours|persons)\b|^\d[\d ,\-]*( years)?$|FL\d+|\b(19|20)\d\d\b)/i.test(b.a);
+const needChoice=b=>/^(Which statement|Which is NOT|Which is a |Which of these|Which aircraft belongs|Which category has NO|Which aircraft is ALWAYS|A 4,000 kg|A 5,000 kg|One-off authorisation holder may do which)/i.test(b.q);
+const mastered=b=>(lv[b.id]||0)>=3;
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const daysLeft=()=>Math.ceil((new Date(2026,11,23)-new Date(new Date().toDateString()))/864e5);
+function streak(){let n=0;const d=new Date();if(!stats.days[today()])d.setDate(d.getDate()-1);for(;;){const k=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');if(stats.days[k]){n++;d.setDate(d.getDate()-1)}else break}return n}
+const inDeck=(b,d)=>d==='all'||d==='smart'||(d==='missed'?missed.has(b.id):d==='starred'?star.has(b.id):d==='numbers'?isNum(b):b.t===d);
+const count=d=>d==='all'?30:d==='smart'?20:d==='missed'?missed.size:d==='starred'?star.size:BANK.filter(b=>inDeck(b,d)).length;
 const mcount=d=>BANK.filter(b=>inDeck(b,d)&&mastered(b)).length;
-function smartPick(){const pr=b=>{const l=lv[b.id];if(missed.has(b.id))return 0;if(l===undefined)return 1;return 2+l};const g=shuffle(BANK).sort((x,y)=>pr(x)-pr(y));return g.slice(0,20)}
+function smartPick(){const pr=b=>{const l=lv[b.id];if(missed.has(b.id))return 0;if(l===undefined)return 1;return 2+l};return shuffle(BANK).sort((x,y)=>pr(x)-pr(y)).slice(0,20)}
 function makeQ(b){const opts=shuffle([b.a,...shuffle([...new Set(b.w.filter(x=>x!==b.a))]).slice(0,3)]);return{b,opts}}
-function newRound(list){let items=list||(deck==='smart'?smartPick():BANK.filter(b=>inDeck(b,deck)));items=shuffle(items);if(!list&&deck==='all')items=items.slice(0,30);round=items.map(makeQ);pos=0;score=0;answered=null;wrongs=[]}
-function chips(){$('#chips').innerHTML=DECKS.map(([k,n])=>{const sm=['smart','all','missed'].includes(k)?count(k):mcount(k)+'/'+count(k);return `<button class="chip" data-d="${k}" aria-pressed="${k===deck}">${esc(n)}<small>${sm}</small></button>`}).join('');const m=BANK.filter(mastered).length,dl=daysLeft();$('#stat').innerHTML=`<b>${m}</b> of ${BANK.length} mastered <span>${dl>0?dl+' days to board':dl===0?'Board day. Good luck!':'Board done'}</span><i style="width:${Math.round(m/BANK.length*100)}%"></i>`}
+const canSpeak=()=>{try{return 'speechSynthesis' in window&&typeof SpeechSynthesisUtterance!=='undefined'}catch(e){return false}};
+function speak(text){if(!canSpeak()){toast('Read aloud is not available here');return}try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text.replace(/\bQCAA\b/g,'Q C A A').replace(/\bQCAR\b/g,'Q car').replace(/\bAWN\b/g,'A W N').replace(/\bMOE\b/g,'M O E').replace(/\bCAME\b/g,'came').replace(/\bTPM\b/g,'T P M').replace(/\bMEL\b/g,'M E L').replace(/\bFH\b/g,'flight hours').replace(/\bFC\b/g,'flight cycles').replace(/\//g,' slash '));u.lang='en-GB';u.rate=.95;speechSynthesis.speak(u)}catch(e){}}
+function speakQ(){if(view!=='quiz'||sess.kind==='speed'||!round[pos]||pos>=round.length)return;const {b,opts}=round[pos];let t=b.q;if(!(mode==='recall'&&sess.kind==='normal'))t+='. '+opts.map((o,i)=>'ABCD'[i]+'. '+o).join('. ');speak(t)}
+function speakA(){if(!round[pos])return;const {b}=round[pos];let ok=null;if(answered!==null){if(mode==='recall'&&sess.kind==='normal')ok=answered==='k';else ok=round[pos].opts[answered]===b.a}speak((ok===true?'Correct. ':ok===false?'Wrong. ':'')+'The answer is: '+b.a+(b.n?'. Remember: '+b.n:''))}
+function toast(msg,big){const t=$('#toast');t.innerHTML=msg;t.className='toast show'+(big?' big':'');clearTimeout(toast.h);toast.h=setTimeout(()=>t.className='toast',big?2600:1600)}
+function confetti(){const c=$('#fx');if(!c||matchMedia('(prefers-reduced-motion: reduce)').matches)return;const cols=['#2563eb','#f97316','#16a34a','#db2777','#eab308','#0ea5e9'];let h='';for(let i=0;i<60;i++)h+=`<i style="left:${Math.random()*100}%;background:${cols[i%6]};animation-delay:${Math.random()*.4}s;animation-duration:${1.4+Math.random()}s"></i>`;c.innerHTML=h;setTimeout(()=>c.innerHTML='',2800)}
+function award(id,title){if(stats.badges.includes(id))return false;stats.badges.push(id);save();confetti();toast('Badge earned<br><b>'+esc(title)+'</b>',true);return true}
+const BADGES=()=>[...TOPICS.map(t=>['t_'+t,NAME[t]+' Master','Master every question in '+NAME[t]]),['numbers','Numbers Master','Master every Numbers question'],['m50','50 Mastered','Master 50 questions'],['m100','100 Mastered','Master 100 questions'],['m250','250 Mastered','Master 250 questions'],['s3','3-Day Streak','Practise 3 days in a row'],['s7','7-Day Streak','Practise 7 days in a row'],['exam','Exam Passed','Score 75% or more in Exam Mode'],['speed15','Speed 15','15 correct in a Speed Round'],['combo10','Combo 10','10 correct in a row'],['order','Order Expert','Finish Put in Order with no mistakes'],['match','Match Expert','Finish Match Pairs with no mistakes']];
+function checkBadges(){const m=BANK.filter(mastered).length;if(m>=50)award('m50','50 Mastered');if(m>=100)award('m100','100 Mastered');if(m>=250)award('m250','250 Mastered');const s=streak();if(s>=3)award('s3','3-Day Streak');if(s>=7)award('s7','7-Day Streak');for(const t of TOPICS){if(count(t)&&mcount(t)===count(t))award('t_'+t,NAME[t]+' Master')}if(mcount('numbers')===count('numbers'))award('numbers','Numbers Master')}
+// ---------- record an answer ----------
+let combo=0;
+function record(b,ok){stats.days[today()]=(stats.days[today()]||0)+1;const tp=stats.tp[b.t]||(stats.tp[b.t]={r:0,w:0});ok?tp.r++:tp.w++;if(ok){missed.delete(b.id);lv[b.id]=Math.min(5,(lv[b.id]||0)+1);combo++}else{missed.add(b.id);lv[b.id]=0;combo=0}if(combo>=10)award('combo10','Combo 10');save();checkBadges()}
+// ---------- state ----------
+let view='quiz',deck='smart',round=[],pos=0,score=0,answered=null,wrongs=[],query='',revealed=false,typed='',showList=false;
+let sess={kind:'normal'},timerH=null,game=null;
+function newRound(list){let items=list||(deck==='smart'?smartPick():BANK.filter(b=>inDeck(b,deck)));if(mode==='recall'&&sess.kind==='normal')items=items.filter(b=>!needChoice(b));items=shuffle(items);if(!list&&deck==='all')items=items.slice(0,30);round=items.map(makeQ);pos=0;score=0;answered=null;wrongs=[];revealed=false;typed='';showList=false;combo=0}
+function stopTimer(){if(timerH){clearInterval(timerH);timerH=null}}
+function startExam(){stopTimer();sess={kind:'exam',endAt:Date.now()+40*60e3,ans:[]};const it=shuffle(BANK.filter(b=>!/^Which AMM page block|is which ATA chapter/.test(b.q))).slice(0,50);round=it.map(makeQ);pos=0;score=0;answered=null;wrongs=[];view='quiz';timerH=setInterval(tick,1000);render()}
+function startSpeed(){stopTimer();sess={kind:'speed',endAt:Date.now()+60e3};round=shuffle(BANK).slice(0,120).map(makeQ);pos=0;score=0;answered=null;wrongs=[];combo=0;view='quiz';timerH=setInterval(tick,250);render()}
+function endSession(){stopTimer();if(!sess.done)sess.reached=pos;sess.done=true;pos=round.length;render()}
+function tick(){const left=sess.endAt-Date.now();const el=$('#clock');if(left<=0){endSession();return}if(el)el.textContent=fmt(left)}
+const fmt=ms=>{const s=Math.max(0,Math.ceil(ms/1000));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+function chips(){$('#chips').innerHTML=DECKS.map(([k,n])=>{const sm=['smart','all','missed','starred'].includes(k)?count(k):mcount(k)+'/'+count(k);return `<button class="chip" style="--c:${COL[k]||'#2563eb'}" data-d="${k}" aria-pressed="${k===deck&&sess.kind==='normal'}">${esc(n)}<small>${sm}</small></button>`}).join('')}
+function statBar(){const m=BANK.filter(mastered).length,dl=daysLeft(),st=streak(),td=stats.days[today()]||0;$('#stat').innerHTML=`<div class="srow"><span><b>${m}</b> of ${BANK.length} mastered</span><span class="dl">${dl>0?dl+' days to board':dl===0?'Board day. Good luck!':'Board done'}</span></div><div class="srow s2"><span class="pill fl">${st} day streak</span><span class="pill">Today ${td}/30</span><span class="ring" style="--p:${Math.min(100,Math.round(td/30*100))}"></span></div><i style="width:${Math.round(m/BANK.length*100)}%"></i>`}
+function listHtml(k,ans){const L=LISTS[k];if(!L)return'';const a=String(ans||'').toLowerCase();const hit=(r)=>{const kk=r[0].toLowerCase(),vv=r[1].toLowerCase();return a&&(a===kk||a===vv||(a.length>3&&vv.includes(a))||(kk.length>2&&a.includes(kk)&&!/^\d+$/.test(kk))||(a.length>3&&a.includes(vv)))};return `<div class="flist"><div class="fh">Full list: ${esc(L.t)}</div>${L.i.map(r=>`<div class="fr${hit(r)?' hit':''}"><b>${esc(r[0])}</b><span>${esc(r[1])}</span></div>`).join('')}</div>`}
+function qTools(b){return `<span class="tools"><button class="ico" id="sayQ" aria-label="Read question aloud">Listen</button><button class="ico" id="starB" aria-label="Star question" aria-pressed="${star.has(b.id)}">${star.has(b.id)?'&#9733;':'&#9734;'}</button><button class="ico" id="repB" aria-label="Report a mistake">Report</button></span>`}
+// ---------- quiz view ----------
 function renderQuiz(){
-  const n=round.length;
-  if(!n){$('#main').innerHTML=`<div class="empty"><p>${deck==='missed'?'No missed questions. Well done.':'No questions here.'}</p></div>`;return}
-  if(pos>=n){
-    const pct=Math.round(score/n*100);
-    $('#main').innerHTML=`<div class="sheet done"><div class="tag"><span>${esc(NAME[deck])}</span><b>Result</b></div><div class="big">${pct}%</div><p class="sub">${score} of ${n} correct${pct>=75?'. Good job.':'. Keep practising.'}</p>
-    <div class="ctl">${wrongs.length?'<button class="btn" id="retry">Retry the '+wrongs.length+' I missed</button>':''}<button class="btn ghost" id="again">New round</button></div>
-    ${wrongs.length?'<div class="miss">'+wrongs.map(b=>`<div><b>${esc(b.q)}</b>${esc(b.a)}</div>`).join('')+'</div>':''}</div>`;return}
+  const n=round.length;const kind=sess.kind;
+  if(!n){$('#main').innerHTML=`<div class="empty"><p>${deck==='missed'?'No missed questions. Well done.':deck==='starred'?'No starred questions yet. Tap the star on a hard question.':'No questions here.'}</p></div>`;return}
+  if(pos>=n||sess.done){
+    stopTimer();
+    const asked=kind==='speed'?(pos):n;const pct=asked?Math.round(score/asked*100):0;
+    let title,sub,extra='';
+    if(kind==='exam'){const pass=pct>=75;title=pct+'%';sub=`${score} of ${n} correct. ${pass?'PASS. Well done.':'Not yet. Pass mark is 75%.'}`;if(pass)award('exam','Exam Passed');extra=`<div class="miss">${round.map((r,i)=>{const g=sess.ans[i];if(g===r.b.a||i>=(sess.reached??n))return'';return `<div><b>${esc(r.b.q)}</b><span class="x">You: ${g===undefined?'Skipped':esc(g)}</span><span class="v">Correct: ${esc(r.b.a)}</span></div>`}).join('')}</div>`}
+    else if(kind==='speed'){const best=stats.best.speed||0;const nb=score>best;if(nb){stats.best.speed=score;save()}if(score>=15)award('speed15','Speed 15');title=score+' correct';sub=nb?'New best score!':'Best score: '+best;}
+    else{title=pct+'%';sub=`${score} of ${n} correct${pct>=75?'. Good job.':'. Keep practising.'}`}
+    $('#main').innerHTML=`<div class="sheet done"><div class="tag"><span class="tp">${kind==='exam'?'Exam Mode':kind==='speed'?'Speed Round':esc(NAME[deck])}</span><b>Result</b></div><div class="big">${title}</div><p class="sub">${sub}</p>
+    <div class="ctl">${kind==='normal'&&wrongs.length?'<button class="btn" id="retry">Retry the '+wrongs.length+' I missed</button>':''}<button class="btn ${kind==='normal'&&wrongs.length?'ghost':''}" id="again">${kind==='normal'?'New round':'Play again'}</button></div>
+    ${kind==='normal'&&wrongs.length?'<div class="miss">'+wrongs.map(b=>`<div><b>${esc(b.q)}</b><span class="v">${esc(b.a)}</span></div>`).join('')+'</div>':extra}</div>`;
+    if(pct>=90||(kind==='speed'&&score>=15))confetti();
+    return}
   const {b,opts}=round[pos];
-  const L='ABCD';
-  const optHtml=opts.map((o,i)=>{let c='';if(answered!==null){if(o===b.a)c='ok';else if(i===answered)c='bad';else c='dim'}
+  document.documentElement.style.setProperty('--tc',COL[b.t]||'#2563eb');
+  const modeBar=kind==='normal'?`<div class="mode" role="group" aria-label="Practice mode"><button id="mMcq" aria-pressed="${mode==='mcq'}">Multiple choice</button><button id="mRec" aria-pressed="${mode==='recall'}">Recall</button></div>`:`<div class="sesbar"><span>${kind==='exam'?'Exam Mode: 50 questions, answers at the end':'Speed Round: answer fast!'}</span><span class="clock" id="clock">${fmt(sess.endAt-Date.now())}</span></div>`;
+  const shown=kind==='speed'?`${score} correct`:`Question <b>${pos+1}</b> of ${n}`;
+  const head=`${modeBar}<div class="meta"><span>${shown}</span>${kind==='normal'?`<span>Score <b>${score}</b> / ${pos+(answered!==null?1:0)}</span>`:kind==='exam'?'<button class="lnk" id="quit">Finish now</button>':'<button class="lnk" id="quit">Stop</button>'}</div>
+  <div class="bar"><i style="width:${kind==='speed'?Math.max(0,Math.round((sess.endAt-Date.now())/600)):Math.round((pos+(answered!==null?1:0))/n*100)}%"></i></div>`;
+  const tag=`<div class="tag"><span class="tp">${esc(NAME[b.t])}</span>${missed.has(b.id)&&kind==='normal'?'<b>Missed before</b>':''}${kind==='normal'?qTools(b):''}</div>`;
+  const foot=kind==='normal'?`<div class="row2"><span class="sub">${missed.size} in Missed pile</span><button class="lnk" id="restart">Restart round</button></div>`:'';
+  const tip=b.n?'<p class="tip"><b>Remember:</b> '+esc(b.n)+'</p>':'';
+  const lk=listFor(b);
+  const comboTxt=combo>=3?`<span class="combo">${combo} in a row!</span>`:'';
+  if(kind==='normal'&&mode==='recall'){
+    let inner;
+    if(!revealed){inner=`<textarea class="rin" id="ra" placeholder="Think of the answer, or type it here (optional)">${esc(typed)}</textarea><p class="hint">Say it in your head first. Then check.</p>`}
+    else{
+      inner=`<div class="reveal" id="fb"><span class="ans">The answer is:</span><span class="ansv">${esc(b.a)}</span>${typed.trim()?'<div class="mine"><b>You wrote:</b> '+esc(typed)+'</div>':''}${tip}<button class="lnk" id="sayA">Hear the answer</button></div>`;
+      if(answered===null)inner+=`<div class="grade"><button id="knew">&#10003; I knew it</button><button id="nope">&#10007; I didn't know</button></div>`;
+      else inner+=`<div class="fb ${answered==='k'?'good':'wrong'}" style="animation:none"><span class="head">${answered==='k'?'&#10003; Counted as correct':'&#10007; Added to Missed'}</span>${answered==='k'?comboTxt:''}</div>`;
+      if(lk&&answered!==null)inner+=(answered==='n'||showList)?listHtml(lk,b.a):`<button class="lnk" id="listB">See full list</button>`;
+    }
+    const ctl=!revealed?`<button class="btn" id="show">Show answer</button><button class="btn ghost" id="skip" style="flex:0 0 30%">Skip</button>`:answered!==null?`<button class="btn" id="next">${pos+1<n?'Next question':'See result'}</button>`:'';
+    $('#main').innerHTML=`${head}<div class="sheet">${tag}<div class="q">${esc(b.q)}</div>${inner}</div><div class="ctl">${ctl}</div>${foot}`;return}
+  const L='ABCD';const exam=kind==='exam';
+  const optHtml=opts.map((o,i)=>{let c='';if(answered!==null&&!exam){if(o===b.a)c='ok';else if(i===answered)c='bad';else c='dim'}
     return `<button class="opt ${c}" data-i="${i}" ${answered!==null?'disabled':''}><span class="L">${L[i]}</span><span>${esc(o)}</span></button>`}).join('');
   let fb='';
-  if(answered!==null){const right=opts[answered]===b.a;fb=`<div class="fb" role="status">${right?'<b class="y">Correct.</b>':'<b class="n">Not quite.</b> Answer: '+esc(b.a)}${b.n?'<p>'+esc(b.n)+'</p>':''}</div>`}
-  $('#main').innerHTML=`<div class="meta"><span>Question <b>${pos+1}</b> of ${n}</span><span>Score <b>${score}</b> / ${pos+(answered!==null?1:0)}</span></div>
-  <div class="bar"><i style="width:${Math.round((pos+(answered!==null?1:0))/n*100)}%"></i></div>
-  <div class="sheet"><div class="tag"><span>${esc(NAME[b.t])}</span>${missed.has(b.id)?'<b>Missed before</b>':''}</div>
-  <div class="q">${esc(b.q)}</div><div class="opts">${optHtml}</div>${fb}</div>
-  <div class="ctl">${answered!==null?`<button class="btn" id="next">${pos+1<n?'Next question':'See result'}</button>`:`<button class="btn ghost" id="skip">Skip</button>`}</div>
-  <div class="row2"><span class="sub">${missed.size} in Missed pile</span><button class="lnk" id="restart">Restart round</button></div>`;
+  if(answered!==null&&kind==='normal'){const right=opts[answered]===b.a;fb=`<div class="fb ${right?'good':'wrong'}" id="fb" role="status">${right?'<span class="head">&#10003; Correct</span>'+comboTxt:'<span class="head">&#10007; Wrong</span><span class="ans">The correct answer is:</span><span class="ansv">'+esc(b.a)+'</span>'}${tip}<button class="lnk" id="sayA">Hear the answer</button></div>`;if(lk)fb+=(!right||showList)?listHtml(lk,b.a):`<button class="lnk" id="listB">See full list</button>`}
+  if(answered!==null&&kind==='speed'){const right=opts[answered]===b.a;fb=`<div class="fb ${right?'good':'wrong'}" style="animation:none"><span class="head">${right?'&#10003; Correct':'&#10007; '+esc(b.a)}</span></div>`}
+  const ctl=kind==='normal'?(answered!==null?`<button class="btn" id="next">${pos+1<n?'Next question':'See result'}</button>`:`<button class="btn ghost" id="skip">Skip</button>`):(kind==='exam'?`<button class="btn ghost" id="skip">Skip</button>`:'');
+  $('#main').innerHTML=`${head}<div class="sheet">${tag}<div class="q">${esc(b.q)}</div><div class="opts">${optHtml}</div>${fb}</div><div class="ctl">${ctl}</div>${foot}`;
 }
+function pick(i){if(answered!==null)return;const {b,opts}=round[pos];answered=i;const ok=opts[i]===b.a;
+  if(sess.kind==='exam'){sess.ans[pos]=opts[i];if(ok)score++;else wrongs.push(b);record(b,ok);answered=null;pos++;if(pos>=round.length)endSession();else renderQuiz();return}
+  if(ok)score++;else wrongs.push(b);record(b,ok);
+  if(sess.kind==='speed'){renderQuiz();setTimeout(()=>{if(sess.kind!=='speed'||sess.done)return;answered=null;pos++;if(pos>=round.length)endSession();else renderQuiz()},ok?350:900);return}
+  chips();statBar();renderQuiz();if(autoRead)speakA();const f=document.getElementById('fb');if(f){try{f.scrollIntoView({behavior:'smooth',block:'nearest'})}catch(_){}}}
+function grade(ok){if(answered!==null)return;const {b}=round[pos];answered=ok?'k':'n';if(ok)score++;else wrongs.push(b);record(b,ok);chips();statBar();renderQuiz()}
+// ---------- games view ----------
+function renderGames(){
+  const best=stats.best||{};
+  $('#main').innerHTML=`<div class="games">
+  <button class="gcard" style="--g1:#2563eb;--g2:#0ea5e9" id="gExam"><b>Exam Mode</b><span>50 questions, 40 minutes. Answers only at the end. Pass mark 75%.</span></button>
+  <button class="gcard" style="--g1:#f97316;--g2:#ef4444" id="gSpeed"><b>Speed Round</b><span>60 seconds. How many can you get right?${best.speed?' Best: '+best.speed:''}</span></button>
+  <button class="gcard" style="--g1:#16a34a;--g2:#14b8a6" id="gMatch"><b>Match Pairs</b><span>Match the number to its name: AWNs, CAME parts, forms and more.</span></button>
+  <button class="gcard" style="--g1:#db2777;--g2:#9333ea" id="gOrder"><b>Put in Order</b><span>Tap the parts of the CAME, MOE, TPM and more in the right order.</span></button>
+  <button class="gcard" style="--g1:#ca8a04;--g2:#f59e0b" id="gFill"><b>Fill the Number</b><span>No choices. Type the number: hours, days, years, limits.</span></button>
+  </div>`;
+}
+// Match pairs
+function startMatch(k){const L=LISTS[k];const pairs=shuffle(L.i).slice(0,Math.min(6,L.i.length));game={type:'match',k,pairs,left:shuffle(pairs.map((p,i)=>i)),right:shuffle(pairs.map((p,i)=>i)),sel:null,done:new Set(),err:0,t0:Date.now(),bad:null};view='game';render()}
+function startOrder(k){const L=LISTS[k];const items=L.i.slice(0,Math.min(9,L.i.length));game={type:'order',k,items,pool:shuffle(items.map((p,i)=>i)),next:0,err:0,bad:null};view='game';render()}
+function startFill(){const pool=shuffle(BANK.filter(b=>/^\d/.test(b.a)&&!/^Which AMM page block|ATA chapter|Annex|page block/.test(b.q))).slice(0,15);game={type:'fill',pool,i:0,score:0,res:null,val:''};view='game';render()}
+function pickList(type){const keys=type==='order'?ORDERABLE:MATCHABLE;$('#main').innerHTML=`<div class="sheet"><div class="tag"><span class="tp">${type==='order'?'Put in Order':'Match Pairs'}</span></div><div class="q">Choose a list</div><div class="lgrid">${keys.filter(k=>LISTS[k]).map(k=>`<button class="lbtn" data-${type}="${k}">${esc(LISTS[k].t)}</button>`).join('')}</div></div><div class="ctl"><button class="btn ghost" id="backG">Back to games</button></div>`}
+function renderGame(){
+  const g=game;if(!g){renderGames();return}
+  document.documentElement.style.setProperty('--tc','#16a34a');
+  if(g.type==='match'){
+    const fin=g.done.size===g.pairs.length;
+    if(fin&&g.err===0)award('match','Match Expert');
+    $('#main').innerHTML=`<div class="sesbar"><span>Match Pairs: ${esc(LISTS[g.k].t)}</span><span class="clock">${g.err} wrong</span></div>
+    <div class="mgrid"><div>${g.left.map(i=>`<button class="mc${g.done.has(i)?' ok':''}${g.sel===i?' sel':''}${g.bad&&g.bad[0]===i?' bad':''}" data-ml="${i}" ${g.done.has(i)?'disabled':''}>${esc(g.pairs[i][0])}</button>`).join('')}</div>
+    <div>${g.right.map(i=>`<button class="mc r${g.done.has(i)?' ok':''}${g.bad&&g.bad[1]===i?' bad':''}" data-mr="${i}" ${g.done.has(i)?'disabled':''}>${esc(g.pairs[i][1])}</button>`).join('')}</div></div>
+    ${fin?`<div class="fb good" style="animation:none"><span class="head">&#10003; Done in ${Math.round((Date.now()-g.t0)/1000)} s</span>${g.err?g.err+' mistakes. Try again for zero.':'Perfect! No mistakes.'}</div>${listHtml(g.k,'')}`:'<p class="hint">Tap a left card, then its match on the right.</p>'}
+    <div class="ctl">${fin?'<button class="btn" id="mAgain">Play again</button>':''}<button class="btn ghost" id="gMatch">Other list</button></div>`;return}
+  if(g.type==='order'){
+    const fin=g.next===g.items.length;
+    if(fin&&g.err===0)award('order','Order Expert');
+    $('#main').innerHTML=`<div class="sesbar"><span>Put in Order: ${esc(LISTS[g.k].t)}</span><span class="clock">${g.err} wrong</span></div>
+    <div class="olist">${g.items.slice(0,g.next).map((r,i)=>`<div class="orow"><b>${esc(r[0])}</b><span>${esc(r[1])}</span></div>`).join('')}${fin?'':`<div class="orow ph"><b>${esc(g.items[g.next][0])}</b><span>Which one is next?</span></div>`}</div>
+    ${fin?`<div class="fb good" style="animation:none"><span class="head">&#10003; Complete</span>${g.err?g.err+' mistakes. Try again for zero.':'Perfect! No mistakes.'}</div>`:`<div class="opool">${g.pool.map(i=>`<button class="mc${g.bad===i?' bad':''}" data-op="${i}">${esc(g.items[i][1])}</button>`).join('')}</div>`}
+    <div class="ctl">${fin?'<button class="btn" id="oAgain">Play again</button>':''}<button class="btn ghost" id="gOrder">Other list</button></div>`;return}
+  if(g.type==='fill'){
+    if(g.i>=g.pool.length){$('#main').innerHTML=`<div class="sheet done"><div class="tag"><span class="tp">Fill the Number</span><b>Result</b></div><div class="big">${g.score}/${g.pool.length}</div><p class="sub">${g.score>=12?'Great memory!':'Keep practising the numbers.'}</p><div class="ctl"><button class="btn" id="gFill">Play again</button><button class="btn ghost" id="backG">Back to games</button></div></div>`;if(g.score>=13)confetti();return}
+    const b=g.pool[g.i];document.documentElement.style.setProperty('--tc',COL[b.t]||'#ca8a04');
+    $('#main').innerHTML=`<div class="sesbar"><span>Fill the Number</span><span class="clock">${g.i+1}/${g.pool.length}</span></div>
+    <div class="sheet"><div class="tag"><span class="tp">${esc(NAME[b.t])}</span><b>Score ${g.score}</b></div><div class="q">${esc(b.q)}</div>
+    ${g.res===null?`<input class="num" id="fnum" inputmode="decimal" autocomplete="off" placeholder="Type the number" value="${esc(g.val)}">`:`<div class="fb ${g.res?'good':'wrong'}" id="fb"><span class="head">${g.res?'&#10003; Correct':'&#10007; Not right'}</span><span class="ans">The answer is:</span><span class="ansv">${esc(b.a)}</span>${b.n?'<p class="tip"><b>Remember:</b> '+esc(b.n)+'</p>':''}</div>`}</div>
+    <div class="ctl">${g.res===null?'<button class="btn" id="fCheck">Check</button><button class="btn ghost" id="fSkip" style="flex:0 0 30%">I don\'t know</button>':'<button class="btn" id="fNext">Next</button>'}</div>`;
+    const f=$('#fnum');if(f)try{f.focus()}catch(_){}
+  }
+}
+function fillCheck(skip){const g=game,b=g.pool[g.i];const exp=(b.a.match(/\d[\d,]*/)||[''])[0].replace(/,/g,'');const got=(g.val.match(/\d[\d,]*/g)||[]).map(x=>x.replace(/,/g,''));g.res=!skip&&got.includes(exp);if(g.res)g.score++;record(b,g.res);renderGame()}
+// ---------- answers view ----------
 function renderList(){
   const ql=query.trim().toLowerCase();
-  const ids=BANK.filter(b=>ql?(b.q+' '+b.a+' '+b.n).toLowerCase().includes(ql):(deck==='all'||inDeck(b,deck)));
-  $('#main').innerHTML=`<input class="search" id="q" type="search" placeholder="Search, e.g. 72 hours, Form 19" value="${esc(query)}" autocomplete="off">
-  <div class="list">${ids.map(b=>`<div class="item"><div class="d"><span>${esc(NAME[b.t])}</span>${missed.has(b.id)?'<b>Missed</b>':''}</div><h3>${esc(b.q)}</h3><p>${esc(b.a)}${b.n?'\n'+esc(b.n):''}</p></div>`).join('')||'<div class="empty">No match.</div>'}</div>`;
+  const ids=BANK.filter(b=>ql?(b.q+' '+b.a+' '+b.n).toLowerCase().includes(ql):(deck==='all'||deck==='smart'||inDeck(b,deck)));
+  $('#main').innerHTML=`<input class="search" id="q" type="search" placeholder="Search, e.g. 72 hours, CAME, AWN" value="${esc(query)}" autocomplete="off">
+  <div class="list">${ids.map(b=>`<div class="item" style="--tc:${COL[b.t]}"><div class="d"><span>${esc(NAME[b.t])}</span>${mastered(b)?'<i class="mst">Mastered</i>':missed.has(b.id)?'<b>Missed</b>':''}${star.has(b.id)?' &#9733;':''}</div><h3>${esc(b.q)}</h3><p>${esc(b.a)}${b.n?'\n'+esc(b.n):''}</p></div>`).join('')||'<div class="empty">No match.</div>'}</div>`;
 }
-function renderFix(){
-  $('#main').innerHTML=`<p class="sub" style="margin:8px 0 14px">Old answers vs correct answers. The quiz already uses the correct answer.</p>`+FIX.map(f=>`<div class="fix"><h3>${esc(f[0])}</h3><p><span class="w">Notes say:</span> ${esc(f[1])}</p><p><b>Correct:</b> ${esc(f[2])}</p></div>`).join('')+
-  `<div class="howto"><b>How to memorise</b><br>1. Do Smart Review every day (20 questions). It repeats your weak questions.<br>2. Do Numbers until it is all green.<br>3. Clear your Missed pile before you sleep.<br>A question is \"mastered\" after you get it right 3 times in a row. Works offline. Progress is saved on this phone only.</div>`;
+// ---------- more view ----------
+function renderMore(){
+  const bl=BADGES();
+  const rows=TOPICS.map(t=>{const p=stats.tp[t]||{r:0,w:0};const n=p.r+p.w;return{t,n,acc:n?Math.round(p.r/n*100):null,ms:count(t)?Math.round(mcount(t)/count(t)*100):0}});
+  const tried=rows.filter(r=>r.n>0).sort((a,b)=>(a.acc-b.acc)||(a.ms-b.ms)),fresh=rows.filter(r=>r.n===0);
+  const wk=`<h2 class="h2">Your weak topics</h2><p class="sub" style="margin:0 2px 8px">Weakest first. Practise the top one today.</p><div class="weak">${tried.map((r,i)=>`<div class="wrow" style="--tc:${COL[r.t]}"><div class="wtop"><b>${i===0&&r.acc<80?'Focus: ':''}${esc(NAME[r.t])}</b><button class="wgo" data-prac="${r.t}">Practise</button></div><div class="wbar"><i class="${r.acc<60?'lo':r.acc<80?'mid':'hi'}" style="width:${r.acc}%"></i></div><div class="wsub">${r.acc}% correct (${r.n} answers) &middot; ${r.ms}% mastered</div></div>`).join('')||'<p class="sub">Answer some questions first. Your weak topics will show here.</p>'}${fresh.length?`<p class="wsub" style="margin-top:8px">Not started yet: ${fresh.map(r=>`<button class="wchip" data-prac="${r.t}">${esc(NAME[r.t])}</button>`).join(' ')}</p>`:''}</div>
+  <h2 class="h2">Read aloud</h2><div class="fix"><p>Tap <b>Listen</b> on any question to hear it. Turn on auto read to hear every question and answer, good for studying while walking.</p><div class="ctl"><button class="btn ${autoRead?'':'ghost'}" id="autoR">${autoRead?'Auto read: ON':'Auto read: OFF'}</button></div></div>`;
+  $('#main').innerHTML=wk+`<h2 class="h2">Badges <small>${stats.badges.length}/${bl.length}</small></h2>
+  <div class="badges">${bl.map(([id,t,d])=>`<div class="badge${stats.badges.includes(id)?' on':''}"><b>${esc(t)}</b><span>${esc(d)}</span></div>`).join('')}</div>
+  <h2 class="h2">Lists to remember</h2><div class="lgrid">${Object.keys(LISTS).map(k=>`<button class="lbtn" data-view="${k}">${esc(LISTS[k].t)}</button>`).join('')}</div><div id="lview"></div>
+  <h2 class="h2">Old answers vs correct answers</h2>
+  ${FIX.map(f=>`<div class="fix"><h3>${esc(f[0])}</h3><p><span class="w">Old:</span> ${esc(f[1])}</p><p><b>Correct:</b> ${esc(f[2])}</p></div>`).join('')}
+  <h2 class="h2">Backup and reset</h2>
+  <div class="fix"><p>Your progress is saved on this phone only. Copy a backup code and keep it in Notes.</p>
+  <div class="ctl"><button class="btn" id="bkCopy">Copy backup code</button></div>
+  <textarea class="rin" id="bkIn" placeholder="Paste a backup code here to restore"></textarea>
+  <div class="ctl"><button class="btn ghost" id="bkLoad">Restore from code</button></div>
+  <div class="ctl"><button class="btn ghost" id="rsMiss">Clear Missed pile</button><button class="btn danger" id="rsAll">Reset all progress</button></div><div id="confirm"></div></div>
+  <div class="howto"><b>How to memorise</b><br>1. Smart Review every day (20 questions).<br>2. Numbers until all mastered.<br>3. One game a day: Match, Order or Fill.<br>4. Clear your Missed pile before you sleep.<br>5. Exam Mode once a week.<br>A question is mastered after 3 correct answers in a row.</div>`;
 }
+function copyText(t,okMsg){const done=()=>toast(okMsg);try{navigator.clipboard.writeText(t).then(done,()=>fallback())}catch(e){fallback()}function fallback(){const ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done()}catch(_){toast('Copy not allowed here')}ta.remove()}}
+// ---------- render ----------
 function render(){
-  for(const [id,v] of [['tQuiz','quiz'],['tList','list'],['tFix','fix']])$('#'+id).setAttribute('aria-pressed',view===v);
-  $('#chips').style.display=view==='fix'?'none':'flex';
-  chips();
-  if(view==='quiz')renderQuiz();else if(view==='list')renderList();else renderFix();
+  const tab=view==='quiz'?(sess.kind==='normal'?'quiz':'games'):view==='game'?'games':view;
+  for(const [id,v] of [['tQuiz','quiz'],['tGames','games'],['tList','list'],['tMore','more']])$('#'+id).setAttribute('aria-pressed',String(tab===v));
+  $('#chips').style.display=(view==='quiz'&&sess.kind==='normal')||view==='list'?'flex':'none';
+  chips();statBar();
+  if(view==='quiz')renderQuiz();else if(view==='games')renderGames();else if(view==='game')renderGame();else if(view==='list')renderList();else renderMore();
 }
-function pick(i){if(answered!==null)return;const {b,opts}=round[pos];answered=i;
-  if(opts[i]===b.a){score++;missed.delete(b.id);lv[b.id]=Math.min(5,(lv[b.id]||0)+1)}else{missed.add(b.id);lv[b.id]=0;wrongs.push(b)}save();chips();renderQuiz()}
+function goNormal(){stopTimer();sess={kind:'normal'};view='quiz';newRound();render();if(autoRead)speakQ()}
 document.addEventListener('click',e=>{
   const t=e.target.closest('button');if(!t)return;
-  if(t.dataset.d){deck=t.dataset.d;query='';if(view==='quiz')newRound();render();return}
+  if(t.dataset.d){deck=t.dataset.d;query='';if(view==='quiz'){stopTimer();sess={kind:'normal'};newRound()}render();return}
   if(t.dataset.i!=null){pick(+t.dataset.i);return}
+  if(t.dataset.order){startOrder(t.dataset.order);return}
+  if(t.dataset.match){startMatch(t.dataset.match);return}
+  if(t.dataset.prac){deck=t.dataset.prac;query='';goNormal();window.scrollTo({top:0});return}
+  if(t.dataset.view){$('#lview').innerHTML=listHtml(t.dataset.view,'');$('#lview').scrollIntoView({behavior:'smooth',block:'start'});return}
+  if(t.dataset.ml!=null){game.sel=+t.dataset.ml;game.bad=null;renderGame();return}
+  if(t.dataset.mr!=null){const r=+t.dataset.mr;if(game.sel===null){toast('Tap a left card first');return}if(r===game.sel){game.done.add(r);game.sel=null;game.bad=null}else{game.err++;game.bad=[game.sel,r];game.sel=null}renderGame();return}
+  if(t.dataset.op!=null){const i=+t.dataset.op;if(i===game.next){game.pool=game.pool.filter(x=>x!==i);game.next++;game.bad=null}else{game.err++;game.bad=i}renderGame();return}
   switch(t.id){
-    case 'tQuiz':view='quiz';if(!round.length)newRound();render();break;
+    case 'tQuiz':goNormal();break;
+    case 'tGames':stopTimer();sess={kind:'normal'};view='games';render();break;
     case 'tList':view='list';render();break;
-    case 'tFix':view='fix';render();break;
-    case 'next':pos++;answered=null;renderQuiz();window.scrollTo({top:0});break;
-    case 'skip':pos++;answered=null;renderQuiz();break;
+    case 'tMore':view='more';render();break;
+    case 'mMcq':case 'mRec':{const m=t.id==='mMcq'?'mcq':'recall';if(m!==mode){mode=m;try{LS&&LS.setItem('m10mode',mode)}catch(_){};newRound();renderQuiz()}break}
+    case 'show':revealed=true;renderQuiz();if(autoRead)speakA();{const f=document.getElementById('fb');if(f){try{f.scrollIntoView({behavior:'smooth',block:'nearest'})}catch(_){}}}break;
+    case 'knew':grade(true);break;
+    case 'nope':grade(false);break;
+    case 'listB':showList=true;renderQuiz();break;
+    case 'sayQ':speakQ();break;
+    case 'sayA':speakA();break;
+    case 'autoR':autoRead=!autoRead;try{LS&&LS.setItem('m10auto',autoRead?'1':'0')}catch(_){}if(!autoRead&&canSpeak())try{speechSynthesis.cancel()}catch(_){}toast(autoRead?'Auto read is ON':'Auto read is OFF');renderMore();break;
+    case 'starB':{const b=round[pos].b;star.has(b.id)?star.delete(b.id):star.add(b.id);save();toast(star.has(b.id)?'Starred':'Star removed');chips();renderQuiz();break}
+    case 'repB':{const b=round[pos].b;copyText('Please check this M10 Quiz question:\nTopic: '+NAME[b.t]+'\nQ: '+b.q+'\nApp answer: '+b.a+'\nMy comment: ','Copied. Paste it to Claude with your comment.');break}
+    case 'next':revealed=false;typed='';showList=false;pos++;answered=null;renderQuiz();window.scrollTo({top:0});if(autoRead&&sess.kind==='normal')speakQ();break;
+    case 'skip':revealed=false;typed='';showList=false;if(sess.kind==='exam'){sess.ans[pos]=undefined}pos++;answered=null;if(sess.kind==='exam'&&pos>=round.length)endSession();else renderQuiz();break;
+    case 'quit':endSession();break;
     case 'retry':newRound(wrongs.slice());renderQuiz();break;
-    case 'again':case 'restart':newRound();render();break;
+    case 'again':if(sess.kind==='exam')startExam();else if(sess.kind==='speed')startSpeed();else{newRound();render()}break;
+    case 'restart':newRound();render();break;
+    case 'gExam':startExam();break;
+    case 'gSpeed':startSpeed();break;
+    case 'gMatch':game=null;view='game';pickList('match');break;
+    case 'gOrder':game=null;view='game';pickList('order');break;
+    case 'gFill':startFill();break;
+    case 'backG':game=null;view='games';render();break;
+    case 'mAgain':startMatch(game.k);break;
+    case 'oAgain':startOrder(game.k);break;
+    case 'fCheck':fillCheck(false);break;
+    case 'fSkip':fillCheck(true);break;
+    case 'fNext':game.i++;game.res=null;game.val='';renderGame();break;
+    case 'bkCopy':{const data={m:[...missed],l:lv,s:[...star],st:stats};copyText('M10BK:'+btoa(unescape(encodeURIComponent(JSON.stringify(data)))),'Backup code copied. Paste it in Notes.');break}
+    case 'bkLoad':{try{const v=($('#bkIn').value||'').trim().replace(/^M10BK:/,'');const d=JSON.parse(decodeURIComponent(escape(atob(v))));if(!d||typeof d!=='object'||!d.l)throw 0;missed=new Set(Array.isArray(d.m)?d.m:[]);lv=d.l&&typeof d.l==='object'?d.l:{};star=new Set(Array.isArray(d.s)?d.s:[]);stats=d.st&&typeof d.st==='object'?d.st:{days:{},best:{},badges:[]};stats.days=stats.days||{};stats.best=stats.best||{};stats.badges=stats.badges||[];stats.tp=stats.tp||{};save();toast('Progress restored');render()}catch(_){toast('That code does not work')}break}
+    case 'rsMiss':missed=new Set();save();toast('Missed pile cleared');render();break;
+    case 'rsAll':$('#confirm').innerHTML='<p><b>Delete all progress?</b> This cannot be undone.</p><div class="ctl"><button class="btn danger" id="rsYes">Yes, delete all</button><button class="btn ghost" id="rsNo">Cancel</button></div>';break;
+    case 'rsYes':missed=new Set();lv={};star=new Set();stats={days:{},best:{},badges:[],tp:{}};save();toast('All progress deleted');render();break;
+    case 'rsNo':$('#confirm').innerHTML='';break;
   }
 });
-document.addEventListener('input',e=>{if(e.target.id==='q'){query=e.target.value;const p=e.target.selectionStart;renderList();const q=$('#q');q.focus();try{q.setSelectionRange(p,p)}catch(_){}}});
-document.addEventListener('keydown',e=>{if(view!=='quiz'||e.target.tagName==='INPUT')return;
+document.addEventListener('input',e=>{if(e.target.id==='ra'){typed=e.target.value;return}if(e.target.id==='fnum'){game.val=e.target.value;return}if(e.target.id==='q'){query=e.target.value;const p=e.target.selectionStart;renderList();const q=$('#q');q.focus();try{q.setSelectionRange(p,p)}catch(_){}}});
+document.addEventListener('keydown',e=>{if(e.target.id==='fnum'&&e.key==='Enter'){e.preventDefault();fillCheck(false);return}
+  if(view!=='quiz'||e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA'||(mode==='recall'&&sess.kind==='normal'))return;
   const k='abcd1234'.indexOf(e.key.toLowerCase());if(k>=0&&answered===null&&round[pos]){pick(k%4);return}
-  if((e.key==='Enter'||e.key==='ArrowRight')&&answered!==null){pos++;answered=null;renderQuiz()}});
+  if((e.key==='Enter'||e.key==='ArrowRight')&&answered!==null&&sess.kind==='normal'){$('#next')&&$('#next').click()}});
 newRound();render();
 }
 if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})})}
