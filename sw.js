@@ -1,5 +1,5 @@
 // M10 Quiz offline cache. Change VERSION when you upload a new index.html.
-const VERSION = 'm10-v14';
+const VERSION = 'm10-v19';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
