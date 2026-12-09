@@ -1,1 +1,13 @@
-{"name":"Procedure Trainer","short_name":"Procedures","start_url":"./","scope":"./","display":"standalone","background_color":"#0b1f33","theme_color":"#0b1f33","icons":[{"src":"icon-192.png","sizes":"192x192","type":"image/png"},{"src":"icon-512.png","sizes":"512x512","type":"image/png"}]}
+{
+  "name": "Board Quiz",
+  "short_name": "Board Quiz",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#16191c",
+  "theme_color": "#16191c",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"}
+  ]
+}
