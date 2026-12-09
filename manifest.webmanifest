@@ -1,6 +1,6 @@
 {
-  "name": "M10 Board Quiz",
-  "short_name": "M10 Quiz",
+  "name": "Board Quiz",
+  "short_name": "Board Quiz",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
